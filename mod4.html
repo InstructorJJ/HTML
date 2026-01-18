@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 3 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">      
+        <title>Módulo 4: Contenido Multimedia | Curso HTML/CSS/JS</title>
+        <link rel="stylesheet" href="css/mod4.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>📸 Módulo 4: Contenido Multimedia</h1>
+                <p>Aprende a integrar imágenes, audio y video en tus proyectos web</p>
+                <div class="module-info">
+                    <div class="info-item">
+                        <span>📅</span>
+                        <span>Semana 4</span>
+                    </div>
+                    <div class="info-item">
+                        <span>⏱️</span>
+                        <span>8-10 horas</span>
+                    </div>
+                    <div class="info-item">
+                        <span>🎯</span>
+                        <span>4 lecciones</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="showSection(0)">Imágenes Responsive</button>
+                <button class="tab-btn" onclick="showSection(1)">Audio HTML5</button>
+                <button class="tab-btn" onclick="showSection(2)">Video HTML5</button>
+                <button class="tab-btn" onclick="showSection(3)">Ejercicio Final</button>
+            </div>
+
+            <div class="content">
+                <!-- SECCIÓN 1: IMÁGENES RESPONSIVE -->
+                <div class="section active" id="section0">
+                    <h2>📷 Lección 1: Imágenes Responsive</h2>
+                    
+                    <div class="lesson-card">
+                        <h3>1.1 La Etiqueta &lt;img&gt; Básica</h3>
+                        <p>La etiqueta <code>&lt;img&gt;</code> es uno de los elementos más utilizados en HTML. A diferencia de otros elementos, es una etiqueta de autocierre que no necesita etiqueta de cierre.</p>
+                        
+                        <div class="key-point">
+                            <strong>Atributos esenciales:</strong>
+                            <ul>
+                                <li><code>src</code>: Ruta de la imagen (requerido)</li>
+                                <li><code>alt</code>: Texto alternativo (requerido para accesibilidad)</li>
+                                <li><code>width</code> y <code>height</code>: Dimensiones de la imagen</li>
+                                <li><code>loading</code>: Controla la carga de imágenes (lazy/eager)</li>
+                                <li><code>title</code>: Información adicional que aparece al pasar el mouse</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;!-- Imagen básica --&gt;
+    &lt;img src="imagen.jpg" alt="Descripción de la imagen"&gt;
+
+    &lt;!-- Imagen con dimensiones --&gt;
+    &lt;img src="logo.png" 
+        alt="Logo de la empresa" 
+        width="300" 
+        height="200"&gt;
+
+    &lt;!-- Imagen con carga diferida --&gt;
+    &lt;img src="foto-grande.jpg" 
+        alt="Fotografía del producto" 
+        loading="lazy"&gt;
+
+    &lt;!-- Imagen con título --&gt;
+    &lt;img src="producto.jpg" 
+        alt="Producto destacado" 
+        title="Haz clic para ver más detalles"&gt;</pre>
+                        </div>
+
+                        <div class="preview-box">
+                            <div class="preview-label">Vista Previa</div>
+                            <img src="https://picsum.photos/400/300" alt="Imagen de ejemplo" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>1.2 Imágenes Responsive con CSS</h3>
+                        <p>Para que las imágenes se adapten a diferentes tamaños de pantalla, necesitamos aplicar estilos CSS. La técnica más común es usar <code>max-width: 100%</code> junto con <code>height: auto</code>.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;style&gt;
+        .responsive-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .img-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Imagen con sombra */
+        .img-shadow {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    &lt;/style&gt;
+
+    &lt;div class="img-container"&gt;
+        &lt;img src="imagen.jpg" 
+            alt="Imagen responsive" 
+            class="responsive-img"&gt;
+    &lt;/div&gt;</pre>
+                        </div>
+
+                        <div class="tip-box">
+                            La propiedad <code>max-width: 100%</code> asegura que la imagen nunca sea más ancha que su contenedor, mientras que <code>height: auto</code> mantiene las proporciones originales de la imagen.
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>1.3 Element &lt;picture&gt; para Imágenes Adaptativas</h3>
+                        <p>El elemento <code>&lt;picture&gt;</code> permite servir diferentes imágenes según las condiciones del dispositivo. Es perfecto para optimizar el rendimiento y la experiencia del usuario.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;picture&gt;
+        &lt;!-- Imagen para pantallas grandes (escritorio) --&gt;
+        &lt;source media="(min-width: 1200px)" 
+                srcset="imagen-grande.jpg"&gt;
+        
+        &lt;!-- Imagen para tablets --&gt;
+        &lt;source media="(min-width: 768px)" 
+                srcset="imagen-mediana.jpg"&gt;
+        
+        &lt;!-- Imagen para móviles (por defecto) --&gt;
+        &lt;img src="imagen-pequena.jpg" 
+            alt="Imagen adaptativa"
+            style="max-width: 100%; height: auto;"&gt;
+    &lt;/picture&gt;</pre>
+                        </div>
+
+                        <div class="responsive-demo">
+                            <div class="device-frame">
+                                <h5>📱 Mobile</h5>
+                                <img src="https://picsum.photos/200/150" alt="Vista móvil" style="width: 100%; border-radius: 5px;">
+                                <p style="text-align: center; font-size: 12px; margin-top: 5px;">imagen-pequena.jpg</p>
+                            </div>
+                            <div class="device-frame">
+                                <h5>💻 Tablet</h5>
+                                <img src="https://picsum.photos/300/200" alt="Vista tablet" style="width: 100%; border-radius: 5px;">
+                                <p style="text-align: center; font-size: 12px; margin-top: 5px;">imagen-mediana.jpg</p>
+                            </div>
+                            <div class="device-frame">
+                                <h5>🖥️ Desktop</h5>
+                                <img src="https://picsum.photos/400/250" alt="Vista desktop" style="width: 100%; border-radius: 5px;">
+                                <p style="text-align: center; font-size: 12px; margin-top: 5px;">imagen-grande.jpg</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>1.4 Atributo srcset para Resoluciones</h3>
+                        <p>El atributo <code>srcset</code> permite al navegador elegir la mejor imagen según la resolución de pantalla del dispositivo. Esto optimiza el rendimiento y la calidad visual.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;img src="imagen.jpg"
+        srcset="imagen-small.jpg 400w,
+                imagen-medium.jpg 800w,
+                imagen-large.jpg 1200w"
+        sizes="(max-width: 600px) 400px,
+                (max-width: 900px) 800px,
+                1200px"
+        alt="Imagen con srcset"
+        style="max-width: 100%; height: auto;"&gt;</pre>
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Explicación de srcset y sizes:</strong><br>
+                            • <code>400w, 800w, 1200w</code>: Ancho real de cada imagen en píxeles<br>
+                            • <code>sizes</code>: Define qué tamaño de imagen usar según el viewport<br>
+                            • El navegador elige automáticamente la mejor opción<br>
+                            • Mejora el rendimiento al cargar solo la imagen necesaria
+                        </div>
+                    </div>
+
+                    <div class="exercise-box">
+                        <h4>🏋️ Ejercicio Práctico 1: Galería Responsive</h4>
+                        <p>Crea una galería de imágenes responsive usando las técnicas aprendidas. Tu galería debe tener al menos 4 imágenes que se adapten automáticamente al tamaño de la pantalla.</p>
+                        <textarea id="exercise1" placeholder="Escribe tu código HTML aquí..."><!-- Ejemplo de solución -->
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .gallery img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+
+    <div class="gallery">
+        <img src="https://picsum.photos/300/200?random=1" alt="Imagen 1">
+        <img src="https://picsum.photos/300/200?random=2" alt="Imagen 2">
+        <img src="https://picsum.photos/300/200?random=3" alt="Imagen 3">
+        <img src="https://picsum.photos/300/200?random=4" alt="Imagen 4">
+    </div></textarea>
+                        <button class="btn-success" onclick="runExercise(1)">Ejecutar Código</button>
+                        <div class="result-box" id="result1"></div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn-primary" onclick="previousSection()" style="visibility: hidden;">⬅️ Anterior</button>
+                        <button class="btn-primary" onclick="nextSection()">Siguiente ➡️</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: AUDIO -->
+                <div class="section" id="section1">
+                    <h2>🎵 Lección 2: Audio HTML5</h2>
+                    
+                    <div class="lesson-card">
+                        <h3>2.1 La Etiqueta &lt;audio&gt;</h3>
+                        <p>HTML5 introdujo la etiqueta <code>&lt;audio&gt;</code> para reproducir archivos de audio directamente en el navegador sin necesidad de plugins externos como Flash.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;!-- Audio básico --&gt;
+    &lt;audio src="cancion.mp3" controls&gt;
+        Tu navegador no soporta el elemento audio.
+    &lt;/audio&gt;
+
+    &lt;!-- Audio con múltiples formatos para compatibilidad --&gt;
+    &lt;audio controls&gt;
+        &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+        &lt;source src="audio.ogg" type="audio/ogg"&gt;
+        &lt;source src="audio.wav" type="audio/wav"&gt;
+        Tu navegador no soporta el elemento audio.
+    &lt;/audio&gt;</pre>
+                        </div>
+
+                        <div class="preview-box">
+                            <div class="preview-label">Vista Previa - Reproductor de Audio</div>
+                            <audio controls style="width: 100%;">
+                                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                                Tu navegador no soporta el elemento audio.
+                            </audio>
+                            <p style="margin-top: 10px; color: #666; font-size: 14px;">Este es un reproductor de audio HTML5 funcional con controles estándar.</p>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>2.2 Atributos de Audio</h3>
+                        <p>La etiqueta <code>&lt;audio&gt;</code> tiene varios atributos que controlan su comportamiento:</p>
+                        
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Atributo</th>
+                                    <th>Descripción</th>
+                                    <th>Ejemplo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>controls</code></td>
+                                    <td>Muestra los controles de reproducción (play, pause, volumen)</td>
+                                    <td><code>&lt;audio controls&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>autoplay</code></td>
+                                    <td>Reproduce automáticamente (⚠️ usar con cuidado, puede ser molesto)</td>
+                                    <td><code>&lt;audio autoplay&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>loop</code></td>
+                                    <td>Reproduce en bucle continuo cuando termina</td>
+                                    <td><code>&lt;audio loop&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>muted</code></td>
+                                    <td>Inicia sin sonido (silenciado)</td>
+                                    <td><code>&lt;audio muted&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>preload</code></td>
+                                    <td>Controla la precarga (auto/metadata/none)</td>
+                                    <td><code>&lt;audio preload="auto"&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>2.3 Audio Personalizado con JavaScript</h3>
+                        <p>Puedes crear controles personalizados para el audio usando JavaScript. Esto te da control total sobre el diseño y funcionalidad del reproductor.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;audio id="miAudio"&gt;
+        &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    &lt;/audio&gt;
+
+    &lt;div style="margin: 20px 0;"&gt;
+        &lt;button onclick="playAudio()" style="padding: 10px 20px;"&gt;▶️ Play&lt;/button&gt;
+        &lt;button onclick="pauseAudio()" style="padding: 10px 20px;"&gt;⏸️ Pause&lt;/button&gt;
+        &lt;button onclick="stopAudio()" style="padding: 10px 20px;"&gt;⏹️ Stop&lt;/button&gt;
+        &lt;span id="estado" style="margin-left: 20px;"&gt;Estado: Detenido&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const audio = document.getElementById('miAudio');
+        const estado = document.getElementById('estado');
+        
+        function playAudio() {
+            audio.play();
+            estado.textContent = 'Estado: Reproduciendo';
+        }
+        
+        function pauseAudio() {
+            audio.pause();
+            estado.textContent = 'Estado: Pausado';
+        }
+        
+        function stopAudio() {
+            audio.pause();
+            audio.currentTime = 0;
+            estado.textContent = 'Estado: Detenido';
+        }
+    &lt;/script&gt;</pre>
+                        </div>
+
+                        <div class="tip-box">
+                            Los navegadores modernos restringen el <code>autoplay</code> de audio con sonido para mejorar la experiencia del usuario. Es mejor iniciar la reproducción por interacción del usuario (clic en un botón).
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>2.4 Formatos de Audio Compatibles</h3>
+                        <p>Es importante entender qué formatos de audio son compatibles con diferentes navegadores:</p>
+                        
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Formato</th>
+                                    <th>Extensión</th>
+                                    <th>Compatibilidad</th>
+                                    <th>Calidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MP3</td>
+                                    <td>.mp3</td>
+                                    <td>Todos los navegadores</td>
+                                    <td>Buena</td>
+                                </tr>
+                                <tr>
+                                    <td>OGG Vorbis</td>
+                                    <td>.ogg</td>
+                                    <td>Firefox, Chrome, Opera</td>
+                                    <td>Muy buena</td>
+                                </tr>
+                                <tr>
+                                    <td>WAV</td>
+                                    <td>.wav</td>
+                                    <td>La mayoría</td>
+                                    <td>Excelente (sin compresión)</td>
+                                </tr>
+                                <tr>
+                                    <td>AAC</td>
+                                    <td>.aac, .m4a</td>
+                                    <td>Safari, Chrome</td>
+                                    <td>Muy buena</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="exercise-box">
+                        <h4>🏋️ Ejercicio Práctico 2: Reproductor de Audio Personalizado</h4>
+                        <p>Crea un reproductor de audio con controles personalizados y un indicador visual del estado de reproducción.</p>
+                        <textarea id="exercise2" placeholder="Escribe tu código HTML aquí..."><!-- Ejemplo de solución -->
+    <audio id="player">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <style>
+        .audio-controls {
+            background: #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .audio-controls button {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+
+    <div class="audio-controls">
+        <button onclick="document.getElementById('player').play()">▶️ Play</button>
+        <button onclick="document.getElementById('player').pause()">⏸️ Pause</button>
+        <button onclick="var p=document.getElementById('player'); p.pause(); p.currentTime=0;">⏹️ Stop</button>
+    </div></textarea>
+                        <button class="btn-success" onclick="runExercise(2)">Ejecutar Código</button>
+                        <div class="result-box" id="result2"></div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn-primary" onclick="previousSection()">⬅️ Anterior</button>
+                        <button class="btn-primary" onclick="nextSection()">Siguiente ➡️</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: VIDEO -->
+                <div class="section" id="section2">
+                    <h2>🎬 Lección 3: Video HTML5</h2>
+                    
+                    <div class="lesson-card">
+                        <h3>3.1 La Etiqueta &lt;video&gt;</h3>
+                        <p>La etiqueta <code>&lt;video&gt;</code> permite incrustar videos directamente en tu página web de manera nativa, sin necesidad de reproductores externos.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;!-- Video básico --&gt;
+    &lt;video src="video.mp4" controls width="640" height="360"&gt;
+        Tu navegador no soporta el elemento video.
+    &lt;/video&gt;
+
+    &lt;!-- Video con múltiples formatos --&gt;
+    &lt;video controls width="100%" height="auto"&gt;
+        &lt;source src="video.mp4" type="video/mp4"&gt;
+        &lt;source src="video.webm" type="video/webm"&gt;
+        &lt;source src="video.ogg" type="video/ogg"&gt;
+        Tu navegador no soporta el elemento video.
+    &lt;/video&gt;</pre>
+                        </div>
+
+                        <div class="preview-box">
+                            <div class="preview-label">Vista Previa - Reproductor de Video</div>
+                            <video controls style="width: 100%; max-width: 640px; border-radius: 8px;">
+                                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                Tu navegador no soporta el elemento video.
+                            </video>
+                            <p style="margin-top: 10px; color: #666; font-size: 14px;">Este es un video HTML5 con controles nativos del navegador.</p>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>3.2 Atributos de Video</h3>
+                        <p>La etiqueta <code>&lt;video&gt;</code> tiene múltiples atributos para controlar su comportamiento y apariencia:</p>
+                        
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Atributo</th>
+                                    <th>Descripción</th>
+                                    <th>Ejemplo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>controls</code></td>
+                                    <td>Muestra controles de reproducción (play, pause, volumen, fullscreen)</td>
+                                    <td><code>&lt;video controls&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>poster</code></td>
+                                    <td>Imagen que se muestra antes de reproducir el video</td>
+                                    <td><code>&lt;video poster="thumbnail.jpg"&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>autoplay</code></td>
+                                    <td>Reproduce automáticamente (debe usarse con muted)</td>
+                                    <td><code>&lt;video autoplay muted&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>loop</code></td>
+                                    <td>Reproduce en bucle continuo cuando termina</td>
+                                    <td><code>&lt;video loop&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>muted</code></td>
+                                    <td>Inicia sin sonido (necesario para autoplay)</td>
+                                    <td><code>&lt;video muted&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>playsinline</code></td>
+                                    <td>Reproduce inline en iOS (no fullscreen automático)</td>
+                                    <td><code>&lt;video playsinline&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>preload</code></td>
+                                    <td>Controla cómo se precarga (auto/metadata/none)</td>
+                                    <td><code>&lt;video preload="metadata"&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>3.3 Video Responsive</h3>
+                        <p>Para que los videos se adapten a diferentes pantallas, usamos la técnica del contenedor con aspect ratio. Esto mantiene las proporciones correctas del video en cualquier tamaño de pantalla.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;style&gt;
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 10px;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    &lt;/style&gt;
+
+    &lt;div class="video-container"&gt;
+        &lt;video controls&gt;
+            &lt;source src="video.mp4" type="video/mp4"&gt;
+        &lt;/video&gt;
+    &lt;/div&gt;</pre>
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Ratios de aspecto comunes:</strong><br>
+                            • 16:9 (widescreen estándar): <code>padding-bottom: 56.25%</code><br>
+                            • 4:3 (formato clásico): <code>padding-bottom: 75%</code><br>
+                            • 21:9 (ultrawide cinematográfico): <code>padding-bottom: 42.86%</code><br>
+                            • 1:1 (cuadrado para redes sociales): <code>padding-bottom: 100%</code><br>
+                            • 9:16 (vertical para móviles): <code>padding-bottom: 177.78%</code>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>3.4 Subtítulos y Accesibilidad con WebVTT</h3>
+                        <p>Los subtítulos hacen tu contenido accesible para personas con discapacidad auditiva y mejoran la experiencia en entornos ruidosos o silenciosos.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;video controls&gt;
+        &lt;source src="video.mp4" type="video/mp4"&gt;
+        
+        &lt;!-- Subtítulos en español --&gt;
+        &lt;track kind="subtitles" 
+            src="subtitulos-es.vtt" 
+            srclang="es" 
+            label="Español" 
+            default&gt;
+        
+        &lt;!-- Subtítulos en inglés --&gt;
+        &lt;track kind="subtitles" 
+            src="subtitles-en.vtt" 
+            srclang="en" 
+            label="English"&gt;
+        
+        &lt;!-- Descripciones de audio para personas ciegas --&gt;
+        &lt;track kind="descriptions" 
+            src="descripciones.vtt" 
+            srclang="es"&gt;
+    &lt;/video&gt;</pre>
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Tipos de track (kind):</strong>
+                            <ul>
+                                <li><code>subtitles</code>: Transcripción del diálogo</li>
+                                <li><code>captions</code>: Incluye efectos de sonido y música</li>
+                                <li><code>descriptions</code>: Descripción de audio para personas ciegas</li>
+                                <li><code>chapters</code>: Títulos de capítulos para navegación</li>
+                                <li><code>metadata</code>: Información adicional no visible</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>WEBVTT
+
+    00:00:00.000 --&gt; 00:00:05.000
+    Hola, bienvenido a este tutorial de HTML5.
+
+    00:00:05.500 --&gt; 00:00:10.000
+    Hoy aprenderemos sobre la etiqueta video.
+
+    00:00:10.500 --&gt; 00:00:15.000
+    Es muy fácil de usar y muy poderosa.</pre>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>3.5 Integración de YouTube con Iframe</h3>
+                        <p>Además de videos locales, puedes incrustar videos de plataformas como YouTube usando <code>&lt;iframe&gt;</code>. Esto te permite usar el reproductor y la infraestructura de YouTube.</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;!-- YouTube Responsive --&gt;
+    &lt;style&gt;
+        .iframe-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 10px;
+        }
+        
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    &lt;/style&gt;
+
+    &lt;div class="iframe-container"&gt;
+        &lt;iframe 
+            src="https://www.youtube.com/embed/VIDEO_ID"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen&gt;
+        &lt;/iframe&gt;
+    &lt;/div&gt;</pre>
+                        </div>
+
+                        <div class="preview-box">
+                            <div class="preview-label">Vista Previa - Video de YouTube Responsive</div>
+                            <div class="iframe-container">
+                                <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3jeLIzNsK20" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="tip-box">
+                            Para obtener el código de inserción de un video de YouTube, haz clic en "Compartir" bajo el video y luego en "Insertar". YouTube generará el código iframe automáticamente.
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>3.6 Formatos de Video y Compatibilidad</h3>
+                        <p>Es crucial entender qué formatos de video son compatibles con diferentes navegadores:</p>
+                        
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Formato</th>
+                                    <th>Extensión</th>
+                                    <th>Navegadores</th>
+                                    <th>Calidad/Compresión</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MP4 (H.264)</td>
+                                    <td>.mp4</td>
+                                    <td>Todos los navegadores modernos</td>
+                                    <td>Excelente balance calidad/tamaño</td>
+                                </tr>
+                                <tr>
+                                    <td>WebM (VP8/VP9)</td>
+                                    <td>.webm</td>
+                                    <td>Chrome, Firefox, Opera, Edge</td>
+                                    <td>Muy buena compresión</td>
+                                </tr>
+                                <tr>
+                                    <td>Ogg Theora</td>
+                                    <td>.ogg, .ogv</td>
+                                    <td>Firefox, Chrome, Opera</td>
+                                    <td>Buena calidad</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="tip-box">
+                            Recomendación: Usa MP4 como formato principal por su compatibilidad universal, y WebM como alternativa para navegadores que lo soporten. Esto ofrece el mejor balance entre compatibilidad y rendimiento.
+                        </div>
+                    </div>
+
+                    <div class="exercise-box">
+                        <h4>🏋️ Ejercicio Práctico 3: Galería Multimedia Completa</h4>
+                        <p>Crea una sección que incluya un video responsive con poster, un video de YouTube incrustado y ambos con estilos atractivos.</p>
+                        <textarea id="exercise3" placeholder="Escribe tu código HTML aquí..."><!-- Ejemplo de solución -->
+    <style>
+        .multimedia-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .video-wrapper {
+            margin: 30px 0;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .video-container video,
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+
+    <div class="multimedia-section">
+        <h2>Mi Galería de Videos</h2>
+        
+        <div class="video-wrapper">
+            <h3>Video Local</h3>
+            <div class="video-container">
+                <video controls poster="https://picsum.photos/640/360">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+        
+        <div class="video-wrapper">
+            <h3>Video de YouTube</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div></textarea>
+                        <button class="btn-success" onclick="runExercise(3)">Ejecutar Código</button>
+                        <div class="result-box" id="result3"></div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn-primary" onclick="previousSection()">⬅️ Anterior</button>
+                        <button class="btn-primary" onclick="nextSection()">Siguiente ➡️</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: EJERCICIO FINAL -->
+                <div class="section" id="section3">
+                    <h2>🎯 Proyecto Final: Portafolio Multimedia</h2>
+                    
+                    <div class="lesson-card">
+                        <h3>📋 Descripción del Proyecto</h3>
+                        <p>Ha llegado el momento de poner en práctica todo lo aprendido. Crearás una página de portafolio multimedia completa que integre imágenes, audio y video de manera profesional y responsive.</p>
+                        
+                        <div class="key-point">
+                            <strong>Requisitos obligatorios del proyecto:</strong>
+                            <ul>
+                                <li>✅ Una galería de imágenes responsive con al menos 6 imágenes</li>
+                                <li>✅ Usar el elemento <code>&lt;picture&gt;</code> o <code>srcset</code> para al menos una imagen</li>
+                                <li>✅ Un reproductor de audio con controles (puede ser nativo o personalizado)</li>
+                                <li>✅ Un video HTML5 responsive con poster</li>
+                                <li>✅ Un video incrustado de YouTube o Vimeo responsive</li>
+                                <li>✅ Diseño completamente responsive (mobile-first)</li>
+                                <li>✅ Buenas prácticas de accesibilidad (atributos alt, títulos descriptivos)</li>
+                                <li>✅ Código limpio y bien comentado</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>💡 Plantilla Base del Proyecto</h3>
+                        <p>Esta es una estructura sugerida que puedes personalizar según tus necesidades:</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <pre>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Mi Portafolio Multimedia&lt;/title&gt;
+        &lt;style&gt;
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #333;
+            }
+            
+            /* Header */
+            header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 80px 20px;
+                text-align: center;
+            }
+            
+            header h1 {
+                font-size: 3em;
+                margin-bottom: 10px;
+            }
+            
+            header p {
+                font-size: 1.2em;
+                opacity: 0.9;
+            }
+            
+            /* Contenedor principal */
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+            
+            /* Secciones */
+            section {
+                margin: 80px 0;
+            }
+            
+            section h2 {
+                font-size: 2.5em;
+                margin-bottom: 40px;
+                color: #667eea;
+                text-align: center;
+            }
+            
+            /* Galería de imágenes */
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .gallery-item {
+                position: relative;
+                overflow: hidden;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            
+            .gallery img {
+                width: 100%;
+                height: 300px;
+                object-fit: cover;
+                transition: transform 0.3s;
+            }
+            
+            .gallery-item:hover img {
+                transform: scale(1.1);
+            }
+            
+            /* Audio Player */
+            .audio-section {
+                background: #f9f9f9;
+                padding: 50px;
+                border-radius: 20px;
+                max-width: 700px;
+                margin: 0 auto;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            
+            .audio-section audio {
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            /* Video Container */
+            .video-container {
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                overflow: hidden;
+                max-width: 900px;
+                margin: 30px auto;
+                border-radius: 15px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+            
+            .video-container video,
+            .video-container iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+            
+            /* Footer */
+            footer {
+                background: #2c3e50;
+                color: white;
+                text-align: center;
+                padding: 30px;
+                margin-top: 80px;
+            }
+            
+            /* Responsive */
+            @media (max-width: 768px) {
+                header h1 {
+                    font-size: 2em;
+                }
+                
+                section h2 {
+                    font-size: 1.8em;
+                }
+                
+                .gallery {
+                    grid-template-columns: 1fr;
+                }
+                
+                .audio-section {
+                    padding: 30px 20px;
+                }
+            }
+        &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;header&gt;
+            &lt;h1&gt;🎨 Mi Portafolio Multimedia&lt;/h1&gt;
+            &lt;p&gt;Bienvenido a mi espacio creativo&lt;/p&gt;
+        &lt;/header&gt;
+        
+        &lt;div class="container"&gt;
+            &lt;!-- GALERÍA DE IMÁGENES --&gt;
+            &lt;section id="galeria"&gt;
+                &lt;h2&gt;📸 Galería de Proyectos&lt;/h2&gt;
+                &lt;div class="gallery"&gt;
+                    &lt;!-- Aquí van tus 6+ imágenes --&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+            
+            &lt;!-- REPRODUCTOR DE AUDIO --&gt;
+            &lt;section id="audio"&gt;
+                &lt;h2&gt;🎵 Mi Música&lt;/h2&gt;
+                &lt;div class="audio-section"&gt;
+                    &lt;h3&gt;Pista Destacada&lt;/h3&gt;
+                    &lt;!-- Aquí va tu reproductor de audio --&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+            
+            &lt;!-- VIDEOS --&gt;
+            &lt;section id="videos"&gt;
+                &lt;h2&gt;🎬 Mis Videos&lt;/h2&gt;
+                
+                &lt;h3 style="text-align: center; margin: 30px 0;"&gt;Video Local&lt;/h3&gt;
+                &lt;div class="video-container"&gt;
+                    &lt;!-- Aquí va tu video HTML5 con poster --&gt;
+                &lt;/div&gt;
+                
+                &lt;h3 style="text-align: center; margin: 50px 0 30px;"&gt;Video de YouTube&lt;/h3&gt;
+                &lt;div class="video-container"&gt;
+                    &lt;!-- Aquí va tu video de YouTube --&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+        &lt;/div&gt;
+        
+        &lt;footer&gt;
+            &lt;p&gt;&amp;copy; 2026 Mi Portafolio Multimedia. Creado con HTML5.&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</pre>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>🎨 Personalización Sugerida</h3>
+                        <p>Para hacer tu proyecto único, considera agregar estos elementos:</p>
+                        <ul>
+                            <li><strong>Animaciones CSS:</strong> Transiciones suaves al pasar el mouse sobre las imágenes</li>
+                            <li><strong>Descripción de proyectos:</strong> Overlay con información al hacer hover en las imágenes</li>
+                            <li><strong>Controles personalizados:</strong> Crea botones personalizados para el audio con iconos</li>
+                            <li><strong>Lazy loading:</strong> Usa <code>loading="lazy"</code> en las imágenes para mejorar el rendimiento</li>
+                            <li><strong>Navegación:</strong> Agrega un menú de navegación para saltar entre secciones</li>
+                            <li><strong>Tema oscuro:</strong> Implementa un diseño con modo oscuro</li>
+                        </ul>
+                    </div>
+
+                    <div class="exercise-box">
+                        <h4>🚀 Desarrolla tu Proyecto Final</h4>
+                        <p><strong>Instrucciones paso a paso:</strong></p>
+                        <ol style="margin: 15px 0; padding-left: 20px; line-height: 1.8;">
+                            <li>Usa la plantilla base proporcionada como punto de partida</li>
+                            <li>Completa la galería con al menos 6 imágenes (usa Unsplash o Pexels para imágenes gratuitas)</li>
+                            <li>Implementa un reproductor de audio funcional</li>
+                            <li>Añade un video HTML5 con atributo poster</li>
+                            <li>Incrusta un video de YouTube de tu elección</li>
+                            <li>Asegúrate de que todo sea 100% responsive</li>
+                            <li>Prueba tu página en diferentes dispositivos</li>
+                            <li>Verifica que todos los atributos alt estén presentes</li>
+                        </ol>
+                        
+                        <textarea id="exerciseFinal" placeholder="Pega aquí tu proyecto completo..." style="min-height: 400px;"><!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mi Portafolio Multimedia</title>
+        <!-- Aquí va tu código CSS -->
+    </head>
+    <body>
+        <!-- Aquí va tu código HTML -->
+    </body>
+    </html></textarea>
+                        <button class="btn-success" onclick="runFinalProject()">🎯 Ver Proyecto Final</button>
+                        <div class="result-box" id="resultFinal"></div>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>🎓 Checklist de Evaluación</h3>
+                        <p>Marca cada elemento a medida que lo completes en tu proyecto:</p>
+                        
+                        <div class="checklist-container">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check"> 
+                                <span>Galería con al menos 6 imágenes responsive</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Uso correcto de atributos alt en todas las imágenes</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Al menos una imagen usa &lt;picture&gt; o srcset</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Reproductor de audio funcional con controles</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Video HTML5 con poster y controles</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Video incrustado de YouTube/Vimeo responsive</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Todo el contenido multimedia es responsive</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="project-check">
+                                <span>Código limpio, bien estructurado y comentado</span>
+                            </label>
+                            
+                            <div class="progress-section">
+                                <strong>Progreso: <span id="checklistProgress">0</span>/8</strong>
+                                <div class="checklist-bar">
+                                    <div class="checklist-bar-fill" id="checklistBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resources-box">
+                        <h3>🎉 Recursos Adicionales Gratuitos</h3>
+                        <p><strong>🖼️ Sitios para obtener imágenes de alta calidad:</strong></p>
+                        <ul>
+                            <li><strong>Unsplash:</strong> Fotografías de alta resolución gratuitas</li>
+                            <li><strong>Pexels:</strong> Miles de imágenes y videos libres de derechos</li>
+                            <li><strong>Pixabay:</strong> Más de 2 millones de imágenes y videos</li>
+                            <li><strong>StockSnap.io:</strong> Imágenes de stock gratuitas</li>
+                        </ul>
+                        
+                        <p style="margin-top: 20px;"><strong>🎬 Sitios para obtener videos gratuitos:</strong></p>
+                        <ul>
+                            <li><strong>Pexels Videos:</strong> Videos HD gratuitos</li>
+                            <li><strong>Coverr:</strong> Videos de fondo para sitios web</li>
+                            <li><strong>Videvo:</strong> Stock de videos y motion graphics</li>
+                            <li><strong>Mixkit:</strong> Videos de alta calidad sin atribución</li>
+                        </ul>
+                        
+                        <p style="margin-top: 20px;"><strong>🎵 Sitios para obtener audio y música libre:</strong></p>
+                        <ul>
+                            <li><strong>Free Music Archive:</strong> Música libre de alta calidad</li>
+                            <li><strong>Incompetech:</strong> Música de Kevin MacLeod</li>
+                            <li><strong>YouTube Audio Library:</strong> Efectos y música para creadores</li>
+                            <li><strong>Bensound:</strong> Música gratuita para proyectos</li>
+                        </ul>
+                        
+                        <p style="margin-top: 20px;"><strong>🛠️ Herramientas útiles de optimización:</strong></p>
+                        <ul>
+                            <li><strong>TinyPNG / TinyJPG:</strong> Compresión inteligente de imágenes</li>
+                            <li><strong>Squoosh:</strong> Optimizador de imágenes de Google</li>
+                            <li><strong>CloudConvert:</strong> Conversión de formatos multimedia</li>
+                            <li><strong>HandBrake:</strong> Compresión y conversión de videos</li>
+                            <li><strong>FFmpeg:</strong> Herramienta profesional para procesamiento multimedia</li>
+                        </ul>
+                        
+                        <p style="margin-top: 20px;"><strong>📝 Herramientas para subtítulos:</strong></p>
+                        <ul>
+                            <li><strong>Subtitle Edit:</strong> Editor de subtítulos gratuito</li>
+                            <li><strong>Aegisub:</strong> Creación avanzada de subtítulos</li>
+                            <li><strong>Happy Scribe:</strong> Transcripción automática</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-card">
+                        <h3>💼 Consejos Profesionales</h3>
+                        <div class="key-point">
+                            <strong>Mejores prácticas para multimedia en producción:</strong>
+                            <ul>
+                                <li>Optimiza siempre las imágenes antes de subirlas (tamaño y formato)</li>
+                                <li>Usa WebP para imágenes cuando sea posible (mejor compresión)</li>
+                                <li>Implementa lazy loading para mejorar el rendimiento</li>
+                                <li>Siempre proporciona formatos alternativos para audio y video</li>
+                                <li>Usa un CDN para servir contenido multimedia pesado</li>
+                                <li>Considera usar un servicio de streaming para videos largos</li>
+                                <li>Incluye subtítulos en todos los videos para accesibilidad</li>
+                                <li>Prueba tu sitio en diferentes velocidades de conexión</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        Si planeas crear un portafolio profesional, considera usar servicios como Cloudinary o Imgix para la gestión y optimización automática de imágenes. Estos servicios pueden transformar y optimizar imágenes en tiempo real.
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn-primary" onclick="previousSection()">⬅️ Anterior</button>
+                        <button class="btn-primary" onclick="completeModule()" style="background: #4CAF50;">✅ Completar Módulo 4</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 4: Contenido Multimedia.</p>
+                <p style="margin-top: 10px;">Ahora dominas los fundamentos Multimedia, integras imágenes, audio y video en proyectos web.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod3.html' class="btn">🚁 Módulo 3: Formularios HTML</a>
+                    <a href='mod5.html' class="btn">Módulo 5: SEO y Accesibilidad 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 4 de 8 | Progreso: 50%
+                </p>
+            </div>             
+        </div>
+        <script src="js/mod4.js"></script>
+    </body>
+</html>
+                

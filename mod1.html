@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 1 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+        <title>Módulo 1: Fundamentos HTML</title>
+        <link rel="stylesheet" href="css/mod1.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <img src="img/jj.png" class="logo" alt="JJ Lizcano">
+                <h1> Módulo 1: Fundamentos HTML 🎓</h1>
+                <p> Estructura básica, texto, jerarquía de contenido e imágenes</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Progreso: 0%</div>
+
+            <div class="content">
+                <div class="module-nav">
+                    <button class="module-btn active" data-lesson="1">Lección 1: ¿Qué es HTML?</button>
+                    <button class="module-btn" data-lesson="2">Lección 2: Estructura Básica</button>
+                    <button class="module-btn" data-lesson="3">Lección 3: Etiquetas de Texto</button>
+                    <button class="module-btn" data-lesson="4">Lección 4: Jerarquía de Contenido</button>
+                    <button class="module-btn" data-lesson="5">Lección 5: Imágenes</button>
+                    <button class="module-btn" data-lesson="6">Ejercicios Prácticos</button>
+                </div>
+
+                <!-- Lección 1 -->
+                <div class="lesson active" data-lesson="1">
+                    <h2>🌐 Lección 1: ¿Qué es HTML?</h2>
+                    
+                    <p><strong>HTML (HyperText Markup Language)</strong> es el lenguaje estándar para crear páginas web. No es un lenguaje de programación, sino un lenguaje de marcado que estructura el contenido de una página web.</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>1993</h4>
+                            <p>Año de creación</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>HTML5</h4>
+                            <p>Versión actual</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>100+</h4>
+                            <p>Etiquetas disponibles</p>
+                        </div>
+                    </div>
+
+                    <h3>¿Por qué es importante HTML?</h3>
+                    <p>HTML es la base de toda la web. Sin HTML, no existirían las páginas web tal como las conocemos. Es el primer lenguaje que todo desarrollador web debe aprender.</p>
+
+                    <div class="example-box">
+                        <h4>📌 Conceptos clave:</h4>
+                        <span class="tag">Estructura</span>
+                        <span class="tag">Semántica</span>
+                        <span class="tag">Contenido</span>
+                        <span class="tag">Accesibilidad</span>
+                    </div>
+
+                    <h3>Herramientas necesarias</h3>
+                    <p>Para trabajar con HTML solo necesitas:</p>
+                    <ul style="margin-left: 30px; line-height: 2;">
+                        <li>Un editor de texto (VS Code, Sublime Text, Notepad++)</li>
+                        <li>Un navegador web (Chrome, Firefox, Edge)</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 Tip:</strong> Te recomiendo usar Visual Studio Code con la extensión "Live Server" para ver tus cambios en tiempo real.
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check1" onchange="updateProgress()">
+                        <label for="check1">He completado esta lección</label>
+                    </div>
+                </div>
+
+                <!-- Lección 2 -->
+                <div class="lesson" data-lesson="2">
+                    <h2>🏗️ Lección 2: Estructura Básica de un Documento HTML</h2>
+
+                    <p>Todo documento HTML tiene una estructura base obligatoria. Veamos cada componente:</p>
+
+                    <div class="code-block">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Mi Primera Página Web&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;¡Hola Mundo!&lt;/h1&gt;
+        &lt;p&gt;Este es mi primer sitio web.&lt;/p&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                    </div>
+
+                    <h3>Desglose de la estructura:</h3>
+
+                    <div class="visual-structure">
+                        <div><strong>&lt;!DOCTYPE html&gt;</strong> - Declara que es un documento HTML5</div>
+                        <div><strong>&lt;html&gt;</strong> - Elemento raíz que contiene todo el documento
+                            <div><strong>&lt;head&gt;</strong> - Información sobre el documento (metadatos)
+                                <div><strong>&lt;meta charset="UTF-8"&gt;</strong> - Define la codificación de caracteres</div>
+                                <div><strong>&lt;title&gt;</strong> - Título que aparece en la pestaña del navegador</div>
+                            </div>
+                            <div><strong>&lt;body&gt;</strong> - Contenido visible de la página
+                                <div><strong>&lt;h1&gt;, &lt;p&gt;, etc.</strong> - Elementos de contenido</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>🎯 Ejemplo práctico: Tu primera página</h4>
+                        <p>Crea un archivo llamado <code>index.html</code> y copia la estructura básica. Modifica el título y el contenido del body con tu nombre y una descripción sobre ti.</p>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Tip:</strong> El atributo <code>lang="es"</code> es importante para accesibilidad y SEO. Indica el idioma del documento.
+                    </div>
+
+                    <h3>Metaetiquetas importantes:</h3>
+                    <div class="code-block">
+    <code>&lt;meta name="description" content="Descripción de tu sitio"&gt;
+    &lt;meta name="keywords" content="html, css, javascript"&gt;
+    &lt;meta name="author" content="Tu Nombre"&gt;</code>
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check2" onchange="updateProgress()">
+                        <label for="check2">He completado esta lección</label>
+                    </div>
+                </div>
+
+                <!-- Lección 3 -->
+                <div class="lesson" data-lesson="3">
+                    <h2>📝 Lección 3: Etiquetas de Texto</h2>
+
+                    <p>HTML ofrece múltiples etiquetas para estructurar y dar formato al texto. Cada una tiene un propósito semántico específico.</p>
+
+                    <h3>Encabezados (Headings)</h3>
+                    <p>Los encabezados van del H1 al H6, siendo H1 el más importante:</p>
+
+                    <div class="code-block">
+    <code>&lt;h1&gt;Encabezado Principal&lt;/h1&gt;
+    &lt;h2&gt;Encabezado de Sección&lt;/h2&gt;
+    &lt;h3&gt;Encabezado de Subsección&lt;/h3&gt;
+    &lt;h4&gt;Encabezado Menor&lt;/h4&gt;
+    &lt;h5&gt;Encabezado Pequeño&lt;/h5&gt;
+    &lt;h6&gt;Encabezado Mínimo&lt;/h6&gt;</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>⚠️ Importante:</strong> Solo debe haber un H1 por página. Los encabezados deben seguir un orden jerárquico (no saltar de H1 a H3).
+                    </div>
+
+                    <h3>Párrafos y saltos de línea</h3>
+                    <div class="code-block">
+    <code>&lt;p&gt;Este es un párrafo. Los párrafos agrupan bloques de texto relacionados.&lt;/p&gt;
+
+    &lt;p&gt;Este es otro párrafo.&lt;br&gt;
+    Con un salto de línea dentro.&lt;/p&gt;</code>
+                    </div>
+
+                    <h3>Formato de texto</h3>
+                    <div class="code-block">
+    <code>&lt;strong&gt;Texto importante (negrita)&lt;/strong&gt;
+    &lt;em&gt;Texto enfatizado (cursiva)&lt;/em&gt;
+    &lt;mark&gt;Texto resaltado&lt;/mark&gt;
+    &lt;small&gt;Texto pequeño&lt;/small&gt;
+    &lt;del&gt;Texto eliminado&lt;/del&gt;
+    &lt;ins&gt;Texto insertado&lt;/ins&gt;
+    &lt;sub&gt;Subíndice&lt;/sub&gt;
+    &lt;sup&gt;Superíndice&lt;/sup&gt;</code>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>🎨 Diferencia semántica:</h4>
+                        <p><code>&lt;strong&gt;</code> indica importancia (SEO)</p>
+                        <p><code>&lt;b&gt;</code> solo aplica negrita visual</p>
+                        <p><code>&lt;em&gt;</code> indica énfasis (SEO)</p>
+                        <p><code>&lt;i&gt;</code> solo aplica cursiva visual</p>
+                    </div>
+
+                    <h3>Citas y referencias</h3>
+                    <div class="code-block">
+    <code>&lt;blockquote&gt;
+        Esta es una cita larga que ocupa un bloque completo.
+    &lt;/blockquote&gt;
+
+    &lt;q&gt;Esta es una cita corta en línea.&lt;/q&gt;
+
+    &lt;cite&gt;Nombre del autor o fuente&lt;/cite&gt;</code>
+                    </div>
+
+                    <h3>Otros elementos de texto</h3>
+                    <div class="code-block">
+    <code>&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+    &lt;code&gt;let variable = "codigo";&lt;/code&gt;
+    &lt;pre&gt;Texto preformateado
+        respeta espacios
+            y saltos de línea&lt;/pre&gt;</code>
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check3" onchange="updateProgress()">
+                        <label for="check3">He completado esta lección</label>
+                    </div>
+                </div>
+
+                <!-- Lección 4 -->
+                <div class="lesson" data-lesson="4">
+                    <h2>🎯 Lección 4: Jerarquía y Organización del Contenido</h2>
+
+                    <p>HTML5 introdujo etiquetas semánticas que ayudan a organizar el contenido de manera significativa para navegadores, buscadores y lectores de pantalla.</p>
+
+                    <h3>Etiquetas Semánticas Principales</h3>
+
+                    <div class="code-block">
+    <code>&lt;header&gt;
+        &lt;h1&gt;Nombre del Sitio&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;!-- Menú de navegación --&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Título del Artículo&lt;/h2&gt;
+            &lt;p&gt;Contenido del artículo...&lt;/p&gt;
+        &lt;/article&gt;
+        
+        &lt;section&gt;
+            &lt;h2&gt;Sección Específica&lt;/h2&gt;
+            &lt;p&gt;Contenido de la sección...&lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;aside&gt;
+            &lt;h3&gt;Contenido Relacionado&lt;/h3&gt;
+            &lt;p&gt;Información adicional...&lt;/p&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2026 Mi Sitio Web&lt;/p&gt;
+    &lt;/footer&gt;</code>
+                    </div>
+
+                    <h3>Descripción de cada elemento:</h3>
+
+                    <div class="example-box">
+                        <h4>🏷️ Etiquetas Semánticas</h4>
+                        <p><strong>&lt;header&gt;</strong> - Encabezado de la página o sección</p>
+                        <p><strong>&lt;nav&gt;</strong> - Contenedor para enlaces de navegación</p>
+                        <p><strong>&lt;main&gt;</strong> - Contenido principal único de la página</p>
+                        <p><strong>&lt;article&gt;</strong> - Contenido independiente y autocontenido</p>
+                        <p><strong>&lt;section&gt;</strong> - Sección temática de contenido</p>
+                        <p><strong>&lt;aside&gt;</strong> - Contenido tangencialmente relacionado</p>
+                        <p><strong>&lt;footer&gt;</strong> - Pie de página con información adicional</p>
+                    </div>
+
+                    <h3>Contenedores genéricos</h3>
+                    <div class="code-block">
+    <code>&lt;div class="contenedor"&gt;
+        &lt;!-- Contenedor de bloque genérico --&gt;
+    &lt;/div&gt;
+
+    &lt;span class="texto-especial"&gt;
+        &lt;!-- Contenedor en línea genérico --&gt;
+    &lt;/span&gt;</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Buenas prácticas:</strong> Usa etiquetas semánticas siempre que sea posible. Reserva &lt;div&gt; y &lt;span&gt; para casos donde no exista una etiqueta semántica apropiada.
+                    </div>
+
+                    <h3>Ejemplo de estructura completa:</h3>
+                    <div class="code-block">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;title&gt;Blog Personal&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;header&gt;
+            &lt;h1&gt;Mi Blog de Tecnología&lt;/h1&gt;
+            &lt;nav&gt;
+                &lt;!-- Navegación --&gt;
+            &lt;/nav&gt;
+        &lt;/header&gt;
+        
+        &lt;main&gt;
+            &lt;article&gt;
+                &lt;header&gt;
+                    &lt;h2&gt;Introducción a HTML5&lt;/h2&gt;
+                    &lt;p&gt;Publicado el 13 de enero, 2026&lt;/p&gt;
+                &lt;/header&gt;
+                &lt;p&gt;Contenido del artículo...&lt;/p&gt;
+                &lt;footer&gt;
+                    &lt;p&gt;Tags: HTML, Web, Tutorial&lt;/p&gt;
+                &lt;/footer&gt;
+            &lt;/article&gt;
+        &lt;/main&gt;
+        
+        &lt;footer&gt;
+            &lt;p&gt;&copy; 2026 - Todos los derechos reservados&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check4" onchange="updateProgress()">
+                        <label for="check4">He completado esta lección</label>
+                    </div>
+                </div>
+
+                <!-- Lección 5 -->
+                <div class="lesson" data-lesson="5">
+                    <h2>🖼️ Lección 5: Trabajando con Imágenes</h2>
+
+                    <p>Las imágenes son elementos fundamentales en la web. Aprender a usarlas correctamente es esencial para crear sitios web atractivos y accesibles.</p>
+
+                    <h3>Etiqueta básica de imagen</h3>
+                    <div class="code-block">
+    <code>&lt;img src="ruta/imagen.jpg" alt="Descripción de la imagen"&gt;</code>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Atributos esenciales:</h4>
+                        <p><strong>src</strong> - Ruta de la imagen (obligatorio)</p>
+                        <p><strong>alt</strong> - Texto alternativo (obligatorio para accesibilidad)</p>
+                        <p><strong>width</strong> - Ancho de la imagen</p>
+                        <p><strong>height</strong> - Alto de la imagen</p>
+                        <p><strong>title</strong> - Texto que aparece al pasar el cursor</p>
+                    </div>
+
+                    <h3>Rutas de imágenes</h3>
+
+                    <p><strong>Ruta relativa:</strong></p>
+                    <div class="code-block">
+    <code>&lt;!-- Imagen en la misma carpeta --&gt;
+    &lt;img src="foto.jpg" alt="Mi foto"&gt;
+
+    &lt;!-- Imagen en subcarpeta --&gt;
+    &lt;img src="imagenes/foto.jpg" alt="Mi foto"&gt;
+
+    &lt;!-- Imagen en carpeta superior --&gt;
+    &lt;img src="../foto.jpg" alt="Mi foto"&gt;</code>
+                    </div>
+
+                    <p><strong>Ruta absoluta:</strong></p>
+                    <div class="code-block">
+    <code>&lt;img src="https://ejemplo.com/imagenes/foto.jpg" alt="Foto externa"&gt;</code>
+                    </div>
+
+                    <h3>Dimensiones de imagen</h3>
+                    <div class="code-block">
+    <code>&lt;!-- Especificar dimensiones mejora el rendimiento --&gt;
+    &lt;img src="logo.png" 
+        alt="Logo de la empresa" 
+        width="200" 
+        height="100"&gt;</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Optimización:</strong> Especifica siempre el ancho y alto para evitar saltos en la página mientras carga la imagen. Usa formatos optimizados como WebP cuando sea posible.
+                    </div>
+
+                    <h3>Etiqueta &lt;figure&gt; para imágenes con pies de foto</h3>
+                    <div class="code-block">
+    <code>&lt;figure&gt;
+        &lt;img src="paisaje.jpg" 
+            alt="Hermoso atardecer en la montaña"&gt;
+        &lt;figcaption&gt;
+            Atardecer en los Andes - Foto: Juan Pérez
+        &lt;/figcaption&gt;
+    &lt;/figure&gt;</code>
+                    </div>
+
+                    <h3>Imágenes como enlaces</h3>
+                    <div class="code-block">
+    <code>&lt;a href="galeria.html"&gt;
+        &lt;img src="miniatura.jpg" alt="Ver galería completa"&gt;
+    &lt;/a&gt;</code>
+                    </div>
+
+                    <h3>Formatos de imagen recomendados</h3>
+                    <div class="example-box">
+                        <h4>🎨 Tipos de archivo:</h4>
+                        <p><strong>.jpg / .jpeg</strong> - Fotografías y imágenes con muchos colores</p>
+                        <p><strong>.png</strong> - Imágenes con transparencia, logos, iconos</p>
+                        <p><strong>.svg</strong> - Gráficos vectoriales, escalables sin pérdida</p>
+                        <p><strong>.webp</strong> - Formato moderno, mejor compresión</p>
+                        <p><strong>.gif</strong> - Animaciones simples</p>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>⚠️ Importante:</strong> El texto alternativo (alt) es crucial para:
+                        <br>✓ Accesibilidad (lectores de pantalla)
+                        <br>✓ SEO (motores de búsqueda)
+                        <br>✓ Cuando la imagen no carga
+                    </div>
+
+                    <h3>Ejemplo práctico completo:</h3>
+                    <div class="code-block">
+    <code>&lt;article&gt;
+        &lt;header&gt;
+            &lt;h2&gt;Viaje a Colombia&lt;/h2&gt;
+        &lt;/header&gt;
+        
+        &lt;figure&gt;
+            &lt;img src="imagenes/cartagena.jpg" 
+                alt="Ciudad amurallada de Cartagena de Indias"
+                width="800"
+                height="600"&gt;
+            &lt;figcaption&gt;
+                Las coloridas calles del centro histórico
+            &lt;/figcaption&gt;
+        &lt;/figure&gt;
+        
+        &lt;p&gt;Cartagena es una ciudad fascinante...&lt;/p&gt;
+    &lt;/article&gt;</code>
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check5" onchange="updateProgress()">
+                        <label for="check5">He completado esta lección</label>
+                    </div>
+                </div>
+
+                <!-- Lección 6: Ejercicios -->
+                <div class="lesson" data-lesson="6">
+                    <h2>💪 Ejercicios Prácticos del Módulo 1</h2>
+
+                    <p>¡Es hora de poner en práctica todo lo aprendido! Completa los siguientes ejercicios para reforzar tus conocimientos.</p>
+
+                    <div class="exercise-section">
+                        <h3>🎯 Ejercicio 1: Página Personal Básica</h3>
+                        <div class="exercise-item">
+                            <h4>Objetivo:</h4>
+                            <p>Crea una página HTML simple que contenga:</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Estructura HTML5 completa con DOCTYPE</li>
+                                <li>Un título en la etiqueta &lt;title&gt;</li>
+                                <li>Un encabezado H1 con tu nombre</li>
+                                <li>Un párrafo de presentación sobre ti</li>
+                                <li>Una lista con tus 3 hobbies favoritos</li>
+                            </ul>
+                            
+                            <h4>Pista:</h4>
+                            <p>Usa la estructura básica que vimos en la Lección 2 como punto de partida.</p>
+                            
+                            <details style="margin-top: 15px;">
+                                <summary style="cursor: pointer; color: #2e7d32; font-weight: bold;">Ver solución</summary>
+                                <div class="code-block" style="margin-top: 10px;">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Mi Página Personal&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Juan Pérez&lt;/h1&gt;
+        &lt;p&gt;Soy un estudiante apasionado por el desarrollo web y la tecnología.&lt;/p&gt;
+        
+        &lt;h2&gt;Mis Hobbies&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Programación&lt;/li&gt;
+            &lt;li&gt;Fotografía&lt;/li&gt;
+            &lt;li&gt;Senderismo&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise-section">
+                        <h3>🎯 Ejercicio 2: Artículo con Formato</h3>
+                        <div class="exercise-item">
+                            <h4>Objetivo:</h4>
+                            <p>Crea un artículo sobre tu película o libro favorito que incluya:</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Un H1 con el título de la obra</li>
+                                <li>Un H2 con "Sinopsis"</li>
+                                <li>Un párrafo con la sinopsis usando &lt;strong&gt; y &lt;em&gt; apropiadamente</li>
+                                <li>Un H2 con "Mi Opinión"</li>
+                                <li>Una cita (&lt;blockquote&gt;) con tu frase favorita</li>
+                                <li>Un párrafo final con tu recomendación</li>
+                            </ul>
+                            
+                            <details style="margin-top: 15px;">
+                                <summary style="cursor: pointer; color: #2e7d32; font-weight: bold;">Ver solución</summary>
+                                <div class="code-block" style="margin-top: 10px;">
+    <code>&lt;article&gt;
+        &lt;h1&gt;El Señor de los Anillos&lt;/h1&gt;
+        
+        &lt;h2&gt;Sinopsis&lt;/h2&gt;
+        &lt;p&gt;
+            &lt;strong&gt;El Señor de los Anillos&lt;/strong&gt; es una obra épica de 
+            &lt;em&gt;J.R.R. Tolkien&lt;/em&gt; que narra la aventura de un hobbit 
+            llamado Frodo que debe destruir un anillo mágico para salvar 
+            la Tierra Media.
+        &lt;/p&gt;
+        
+        &lt;h2&gt;Mi Opinión&lt;/h2&gt;
+        &lt;blockquote&gt;
+            "No todo lo que es oro reluce, ni toda la gente errante anda perdida"
+        &lt;/blockquote&gt;
+        
+        &lt;p&gt;
+            Esta obra es &lt;strong&gt;absolutamente recomendable&lt;/strong&gt; para 
+            cualquier amante de la fantasía. Su mundo detallado y personajes 
+            memorables la convierten en un &lt;em&gt;clásico imperecedero&lt;/em&gt;.
+        &lt;/p&gt;
+    &lt;/article&gt;</code>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise-section">
+                        <h3>🎯 Ejercicio 3: Página con Estructura Semántica</h3>
+                        <div class="exercise-item">
+                            <h4>Objetivo:</h4>
+                            <p>Crea una página de blog con estructura semántica completa:</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>&lt;header&gt; con el nombre del blog</li>
+                                <li>&lt;nav&gt; con enlaces simulados (sin href por ahora)</li>
+                                <li>&lt;main&gt; con dos &lt;article&gt; (posts del blog)</li>
+                                <li>&lt;aside&gt; con información "Sobre mí"</li>
+                                <li>&lt;footer&gt; con copyright</li>
+                            </ul>
+                            
+                            <details style="margin-top: 15px;">
+                                <summary style="cursor: pointer; color: #2e7d32; font-weight: bold;">Ver solución</summary>
+                                <div class="code-block" style="margin-top: 10px;">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;title&gt;Mi Blog de Tecnología&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;header&gt;
+            &lt;h1&gt;TechBlog&lt;/h1&gt;
+            &lt;nav&gt;
+                &lt;p&gt;Inicio | Artículos | Contacto&lt;/p&gt;
+            &lt;/nav&gt;
+        &lt;/header&gt;
+        
+        &lt;main&gt;
+            &lt;article&gt;
+                &lt;h2&gt;Introducción a HTML5&lt;/h2&gt;
+                &lt;p&gt;HTML5 es la última versión del lenguaje...&lt;/p&gt;
+            &lt;/article&gt;
+            
+            &lt;article&gt;
+                &lt;h2&gt;Por qué aprender CSS&lt;/h2&gt;
+                &lt;p&gt;CSS es esencial para el diseño web...&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/main&gt;
+        
+        &lt;aside&gt;
+            &lt;h3&gt;Sobre Mí&lt;/h3&gt;
+            &lt;p&gt;Desarrollador web con pasión por enseñar.&lt;/p&gt;
+        &lt;/aside&gt;
+        
+        &lt;footer&gt;
+            &lt;p&gt;&copy; 2026 TechBlog. Todos los derechos reservados.&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise-section">
+                        <h3>🎯 Ejercicio 4: Galería de Imágenes Simple</h3>
+                        <div class="exercise-item">
+                            <h4>Objetivo:</h4>
+                            <p>Crea una página con tres imágenes usando &lt;figure&gt;:</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Cada imagen debe estar dentro de un &lt;figure&gt;</li>
+                                <li>Incluye &lt;figcaption&gt; con descripción</li>
+                                <li>Usa atributos alt descriptivos</li>
+                                <li>Especifica width y height</li>
+                                <li>Puedes usar URLs de imágenes de ejemplo (placeholder)</li>
+                            </ul>
+                            
+                            <details style="margin-top: 15px;">
+                                <summary style="cursor: pointer; color: #2e7d32; font-weight: bold;">Ver solución</summary>
+                                <div class="code-block" style="margin-top: 10px;">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;title&gt;Mi Galería&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Galería de Viajes&lt;/h1&gt;
+        
+        &lt;figure&gt;
+            &lt;img src="https://via.placeholder.com/400x300" 
+                alt="Vista panorámica de montañas nevadas"
+                width="400"
+                height="300"&gt;
+            &lt;figcaption&gt;Montañas de los Andes - Colombia&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        
+        &lt;figure&gt;
+            &lt;img src="https://via.placeholder.com/400x300" 
+                alt="Playa tropical con agua cristalina"
+                width="400"
+                height="300"&gt;
+            &lt;figcaption&gt;Playa de San Andrés - Caribe Colombiano&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        
+        &lt;figure&gt;
+            &lt;img src="https://via.placeholder.com/400x300" 
+                alt="Ciudad colonial con arquitectura histórica"
+                width="400"
+                height="300"&gt;
+            &lt;figcaption&gt;Centro Histórico de Cartagena&lt;/figcaption&gt;
+        &lt;/figure&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise-section">
+                        <h3>🎯 Ejercicio 5: Proyecto Integrador del Módulo</h3>
+                        <div class="exercise-item">
+                            <h4>Objetivo:</h4>
+                            <p><strong>Crea tu portafolio personal básico</strong> que integre todo lo aprendido:</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Estructura HTML5 completa y válida</li>
+                                <li>Etiquetas semánticas (header, main, section, footer)</li>
+                                <li>Una sección "Sobre mí" con tu presentación</li>
+                                <li>Una sección "Habilidades" con lista de tus conocimientos</li>
+                                <li>Una sección "Proyectos" con al menos 2 proyectos (pueden ser ficticios)</li>
+                                <li>Incluye imágenes con &lt;figure&gt; y &lt;figcaption&gt;</li>
+                                <li>Usa correctamente encabezados H1-H3</li>
+                                <li>Aplica formato de texto (strong, em, etc.)</li>
+                            </ul>
+                            
+                            <h4>Criterios de evaluación:</h4>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>✅ Estructura HTML correcta y válida</li>
+                                <li>✅ Uso apropiado de etiquetas semánticas</li>
+                                <li>✅ Jerarquía de encabezados correcta</li>
+                                <li>✅ Todas las imágenes tienen atributo alt</li>
+                                <li>✅ Código limpio y bien indentado</li>
+                            </ul>
+                            
+                            <details style="margin-top: 15px;">
+                                <summary style="cursor: pointer; color: #2e7d32; font-weight: bold;">Ver solución completa</summary>
+                                <div class="code-block" style="margin-top: 10px;">
+    <code>&lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;meta name="description" content="Portafolio personal de Juan Pérez, desarrollador web"&gt;
+        &lt;meta name="author" content="Juan Pérez"&gt;
+        &lt;title&gt;Juan Pérez - Portafolio&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;header&gt;
+            &lt;h1&gt;Juan Pérez&lt;/h1&gt;
+            &lt;p&gt;&lt;em&gt;Desarrollador Web en formación&lt;/em&gt;&lt;/p&gt;
+        &lt;/header&gt;
+        
+        &lt;main&gt;
+            &lt;section&gt;
+                &lt;h2&gt;Sobre Mí&lt;/h2&gt;
+                &lt;figure&gt;
+                    &lt;img src="https://via.placeholder.com/300x300" 
+                        alt="Foto de perfil de Juan Pérez"
+                        width="300"
+                        height="300"&gt;
+                    &lt;figcaption&gt;Juan Pérez - Desarrollador Web&lt;/figcaption&gt;
+                &lt;/figure&gt;
+                
+                &lt;p&gt;
+                    ¡Hola! Soy &lt;strong&gt;Juan Pérez&lt;/strong&gt;, un apasionado 
+                    del desarrollo web. Estoy aprendiendo &lt;em&gt;HTML, CSS y JavaScript&lt;/em&gt; 
+                    para crear experiencias web increíbles.
+                &lt;/p&gt;
+                
+                &lt;p&gt;
+                    Me encanta resolver problemas y crear soluciones digitales 
+                    que impacten positivamente a las personas.
+                &lt;/p&gt;
+            &lt;/section&gt;
+            
+            &lt;section&gt;
+                &lt;h2&gt;Habilidades&lt;/h2&gt;
+                &lt;h3&gt;Tecnologías que estoy aprendiendo:&lt;/h3&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;strong&gt;HTML5&lt;/strong&gt; - Estructura semántica y accesible&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;CSS3&lt;/strong&gt; - Diseño y maquetación web&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;JavaScript&lt;/strong&gt; - Interactividad y lógica&lt;/li&gt;
+                &lt;/ul&gt;
+                
+                &lt;h3&gt;Otras habilidades:&lt;/h3&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Trabajo en equipo&lt;/li&gt;
+                    &lt;li&gt;Resolución de problemas&lt;/li&gt;
+                    &lt;li&gt;Aprendizaje continuo&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/section&gt;
+            
+            &lt;section&gt;
+                &lt;h2&gt;Mis Proyectos&lt;/h2&gt;
+                
+                &lt;article&gt;
+                    &lt;h3&gt;Proyecto 1: Página Personal&lt;/h3&gt;
+                    &lt;figure&gt;
+                        &lt;img src="https://via.placeholder.com/600x400" 
+                            alt="Captura de pantalla de mi página personal"
+                            width="600"
+                            height="400"&gt;
+                        &lt;figcaption&gt;Mi primera página web con HTML&lt;/figcaption&gt;
+                    &lt;/figure&gt;
+                    
+                    &lt;p&gt;
+                        Mi &lt;em&gt;primer proyecto&lt;/em&gt; donde apliqué los conceptos 
+                        básicos de HTML5. Incluye estructura semántica, imágenes 
+                        y contenido bien organizado.
+                    &lt;/p&gt;
+                    
+                    &lt;p&gt;
+                        &lt;strong&gt;Tecnologías:&lt;/strong&gt; HTML5
+                    &lt;/p&gt;
+                &lt;/article&gt;
+                
+                &lt;article&gt;
+                    &lt;h3&gt;Proyecto 2: Blog de Viajes&lt;/h3&gt;
+                    &lt;figure&gt;
+                        &lt;img src="https://via.placeholder.com/600x400" 
+                            alt="Captura de pantalla de blog de viajes"
+                            width="600"
+                            height="400"&gt;
+                        &lt;figcaption&gt;Blog con artículos sobre mis viajes&lt;/figcaption&gt;
+                    &lt;/figure&gt;
+                    
+                    &lt;p&gt;
+                        Un blog donde comparto mis experiencias de viaje. 
+                        Utilicé &lt;strong&gt;etiquetas semánticas&lt;/strong&gt; como 
+                        &lt;code&gt;&amp;lt;article&amp;gt;&lt;/code&gt; y 
+                        &lt;code&gt;&amp;lt;figure&amp;gt;&lt;/code&gt; para organizar el contenido.
+                    &lt;/p&gt;
+                    
+                    &lt;blockquote&gt;
+                        "Viajar es la única cosa que compras que te hace más rico"
+                    &lt;/blockquote&gt;
+                    
+                    &lt;p&gt;
+                        &lt;strong&gt;Tecnologías:&lt;/strong&gt; HTML5, Estructura Semántica
+                    &lt;/p&gt;
+                &lt;/article&gt;
+            &lt;/section&gt;
+            
+            &lt;section&gt;
+                &lt;h2&gt;Contacto&lt;/h2&gt;
+                &lt;p&gt;¿Quieres contactarme? Aquí están mis datos:&lt;/p&gt;
+                &lt;p&gt;
+                    &lt;strong&gt;Email:&lt;/strong&gt; juan.perez@email.com&lt;br&gt;
+                    &lt;strong&gt;Ubicación:&lt;/strong&gt; Girón, Santander, Colombia
+                &lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/main&gt;
+        
+        &lt;footer&gt;
+            &lt;p&gt;&copy; 2026 Juan Pérez. Todos los derechos reservados.&lt;/p&gt;
+            &lt;p&gt;&lt;small&gt;Creado con HTML5 como parte de mi aprendizaje&lt;/small&gt;&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="tip-box" style="margin-top: 30px;">
+                        <strong>🎓 Consejos para los ejercicios:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                            <li>Valida tu código en <a href="https://validator.w3.org" target="_blank">validator.w3.org</a></li>
+                            <li>Usa indentación consistente (2 o 4 espacios)</li>
+                            <li>Prueba tu código en diferentes navegadores</li>
+                            <li>Revisa que todas las etiquetas estén cerradas correctamente</li>
+                            <li>No copies y pegues sin entender - escribe el código tú mismo</li>
+                        </ul>
+                    </div>
+
+                    <div class="completion-check">
+                        <input type="checkbox" id="check6" onchange="updateProgress()">
+                        <label for="check6">He completado los ejercicios prácticos</label>
+                    </div>
+
+                    <div class="example-box" style="margin-top: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                        <h3 style="color: white; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                        <p style="color: white;">Has completado el Módulo 1: Fundamentos HTML. Ahora conoces:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px; line-height: 2; color: white;">
+                            <li>✅ Qué es HTML y su importancia</li>
+                            <li>✅ La estructura básica de un documento HTML</li>
+                            <li>✅ Cómo usar etiquetas de texto y formato</li>
+                            <li>✅ Organización semántica del contenido</li>
+                            <li>✅ Cómo trabajar con imágenes correctamente</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <!-- Navegación entre lecciones -->
+                <div class="nav-buttons">
+                    <button class="nav-btn prev" id="prevBtn" onclick="navigateLesson(-1)">⬅ Anterior</button>
+                    <button class="nav-btn next" id="nextBtn" onclick="navigateLesson(1)">Siguiente ➡</button>
+                </div>
+            </div>
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 1: Fundamentos HTML.</p>
+                <p style="margin-top: 10px;">Ahora dominas los fundamentos de HTML, texto y jerarquia de contenido e imágenes.</p>
+                
+                <div class="nav-buttons">
+                    <a href='index.html' class="btn">🚁 Inicio del Curso de Desarrollo Web </a>
+                    <a href='mod2.html' class="btn">Módulo 2: Listas y Enlaces 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 1 de 8 | Progreso: 12.5%
+                </p>
+            </div>
+        </div>
+        <script src="js/mod1.js"></script>
+    </body>
+</html>

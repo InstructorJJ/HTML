@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 6 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">     
+        <title>Módulo 6: CSS - Maquetación Web</title>
+        <link rel="stylesheet" href="css/mod6.css">    
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🎨 Módulo 6: CSS - Maquetación Web</h1>
+                <p>Domina el diseño y estilizado de páginas web profesionales</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Progreso del Curso: 75% - Módulo 6 de 8</p>
+            </div>
+
+            <div class="content">
+                <div class="module-nav">
+                    <button class="module-btn active" onclick="showSection('intro')">Introducción</button>
+                    <button class="module-btn" onclick="showSection('selectores')">Selectores</button>
+                    <button class="module-btn" onclick="showSection('colores')">Colores</button>
+                    <button class="module-btn" onclick="showSection('boxmodel')">Box Model</button>
+                    <button class="module-btn" onclick="showSection('tipografia')">Tipografía</button>
+                    <button class="module-btn" onclick="showSection('flexbox')">Flexbox</button>
+                    <button class="module-btn" onclick="showSection('grid')">Grid</button>
+                    <button class="module-btn" onclick="showSection('responsive')">Responsive</button>
+                    <button class="module-btn" onclick="showSection('ejercicios')">Ejercicios</button>
+                </div>
+
+                <!-- INTRODUCCIÓN -->
+                <div id="intro" class="section active">
+                    <h2>📚 Introducción a CSS</h2>
+                    
+                    <div class="theory">
+                        <h3>¿Qué es CSS?</h3>
+                        <p><strong>CSS (Cascading Style Sheets)</strong> es el lenguaje que define la presentación visual de documentos HTML. Mientras HTML estructura el contenido, CSS lo hace visualmente atractivo y funcional.</p>
+                        
+                        <h3 style="margin-top: 25px;">¿Por qué es importante CSS?</h3>
+                        <ul>
+                            <li><strong>Separación de Contenido:</strong> Mantiene el HTML limpio</li>
+                            <li><strong>Reutilización:</strong> Un archivo CSS para múltiples páginas</li>
+                            <li><strong>Mantenimiento:</strong> Cambios globales desde un único lugar</li>
+                            <li><strong>Diseño Responsive:</strong> Adapta a diferentes dispositivos</li>
+                            <li><strong>Profesionalismo:</strong> Interfaces modernas y atractivas</li>
+                        </ul>
+                    </div>
+
+                    <h3>Tres Formas de Incluir CSS</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">1. CSS Inline</div>
+                        <pre>&lt;h1 style="color: blue; font-size: 24px;"&gt;Título&lt;/h1&gt;
+    &lt;p style="color: gray;"&gt;Párrafo&lt;/p&gt;</pre>
+                    </div>
+
+                    <div class="warning">
+                        <strong>⚠️ Evitar CSS Inline:</strong> Mezcla contenido con presentación y dificulta el mantenimiento.
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">2. CSS Interno</div>
+                        <pre>&lt;head&gt;
+        &lt;style&gt;
+            h1 {
+                color: blue;
+                font-size: 24px;
+            }
+        &lt;/style&gt;
+    &lt;/head&gt;</pre>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">3. CSS Externo ✅</div>
+                        <pre>&lt;!-- index.html --&gt;
+    &lt;head&gt;
+        &lt;link rel="stylesheet" href="estilos.css"&gt;
+    &lt;/head&gt;</pre>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">estilos.css</div>
+                        <pre>* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    .encabezado {
+        background: #667eea;
+        color: white;
+        padding: 20px;
+    }</pre>
+                    </div>
+
+                    <div class="success-box">
+                        <strong>✅ Ventajas del CSS Externo:</strong>
+                        <ul>
+                            <li>Un archivo controla todo el sitio</li>
+                            <li>Los navegadores lo guardan en caché</li>
+                            <li>Código más limpio y mantenible</li>
+                            <li>Trabajo en equipo eficiente</li>
+                        </ul>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Sintaxis Básica:</strong>
+                        <pre style="background: white; padding: 10px; border-radius: 5px; margin-top: 10px;">selector {
+        propiedad: valor;
+    }</pre>
+                    </div>
+                </div>
+
+                <!-- SELECTORES -->
+                <div id="selectores" class="section">
+                    <h2>🎯 Selectores CSS</h2>
+                    
+                    <div class="theory">
+                        <p>Los selectores son patrones que nos permiten seleccionar elementos HTML para aplicarles estilos.</p>
+                    </div>
+
+                    <h3>1. Selectores Básicos</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Universal */
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Elemento */
+    h1 {
+        color: #667eea;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    /* Clase */
+    .boton {
+        background: #667eea;
+        color: white;
+        padding: 10px 20px;
+    }
+
+    /* ID */
+    #encabezado {
+        background: #764ba2;
+    }</pre>
+                    </div>
+
+                    <h3>2. Selectores Combinadores</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Descendiente */
+    div p {
+        color: blue;
+    }
+
+    /* Hijo Directo */
+    ul > li {
+        list-style-type: square;
+    }
+
+    /* Hermano Adyacente */
+    h2 + p {
+        font-weight: bold;
+    }</pre>
+                    </div>
+
+                    <h3>3. Pseudo-clases</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Enlaces */
+    a:hover {
+        color: red;
+    }
+
+    /* Formularios */
+    input:focus {
+        border-color: #667eea;
+    }
+
+    /* Estructurales */
+    li:first-child {
+        font-weight: bold;
+    }
+
+    li:nth-child(odd) {
+        background: #f0f0f0;
+    }</pre>
+                    </div>
+
+                    <h3>Especificidad CSS</h3>
+
+                    <div class="theory">
+                        <table>
+                            <tr>
+                                <th>Selector</th>
+                                <th>Peso</th>
+                            </tr>
+                            <tr>
+                                <td>Inline</td>
+                                <td>1000</td>
+                            </tr>
+                            <tr>
+                                <td>ID</td>
+                                <td>100</td>
+                            </tr>
+                            <tr>
+                                <td>Clase</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Elemento</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Buenas Prácticas:</strong>
+                        <ul>
+                            <li>Usa clases para estilos</li>
+                            <li>Evita IDs para CSS</li>
+                            <li>No abuses de !important</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- COLORES -->
+                <div id="colores" class="section">
+                    <h2>🌈 Colores y Fondos</h2>
+                    
+                    <div class="theory">
+                        <h3>Formas de Definir Colores</h3>
+                        <ul>
+                            <li><strong>Nombres:</strong> red, blue</li>
+                            <li><strong>Hex:</strong> #667eea</li>
+                            <li><strong>RGB:</strong> rgb(102, 126, 234)</li>
+                            <li><strong>RGBA:</strong> rgba(102, 126, 234, 0.5)</li>
+                            <li><strong>HSL:</strong> hsl(230, 75%, 66%)</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Colores */
+    .texto {
+        color: #667eea;
+        background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Degradados */
+    .degradado {
+        background: linear-gradient(to right, #667eea, #764ba2);
+    }
+
+    .degradado-2 {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .radial {
+        background: radial-gradient(circle, #667eea, #764ba2);
+    }</pre>
+                    </div>
+
+                    <div class="color-demo">
+                        <div class="color-box" style="background: #667eea;">#667eea</div>
+                        <div class="color-box" style="background: #764ba2;">#764ba2</div>
+                        <div class="color-box" style="background: rgb(34, 197, 94);">RGB</div>
+                        <div class="color-box" style="background: rgba(239, 68, 68, 0.7);">RGBA</div>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="demo-title">Degradados</div>
+                        <div style="height: 80px; background: linear-gradient(to right, #667eea, #764ba2); border-radius: 10px; margin: 10px 0;"></div>
+                        <div style="height: 80px; background: radial-gradient(circle, #4ade80, #22c55e); border-radius: 10px;"></div>
+                    </div>
+                </div>
+
+                <!-- BOX MODEL -->
+                <div id="boxmodel" class="section">
+                    <h2>📦 Box Model</h2>
+                    
+                    <div class="theory">
+                        <p>Cada elemento HTML es una caja con:</p>
+                        <ol>
+                            <li><strong>Content:</strong> Contenido</li>
+                            <li><strong>Padding:</strong> Relleno interno</li>
+                            <li><strong>Border:</strong> Borde</li>
+                            <li><strong>Margin:</strong> Margen externo</li>
+                        </ol>
+                    </div>
+
+                    <div class="boxmodel-visual">
+                        <strong style="display: block; margin-bottom: 10px;">MARGIN</strong>
+                        <div class="boxmodel-inner">
+                            <strong style="display: block; margin-bottom: 10px;">PADDING</strong>
+                            <div class="boxmodel-content">
+                                CONTENT
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>.caja {
+        width: 300px;
+        height: 200px;
+        
+        /* Padding */
+        padding: 20px;
+        
+        /* Border */
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        
+        /* Margin */
+        margin: 20px;
+        
+        /* Box-sizing */
+        box-sizing: border-box;
+    }
+
+    /* Sombras */
+    .sombra {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }</pre>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Importante:</strong> Usa siempre <span class="highlight">box-sizing: border-box;</span>
+                    </div>
+                </div>
+
+                <!-- TIPOGRAFÍA -->
+                <div id="tipografia" class="section">
+                    <h2>✍️ Tipografía</h2>
+                    
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Fuente */
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        font-weight: normal;
+        line-height: 1.6;
+    }
+
+    /* Tamaños */
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 2rem; }
+
+    /* Texto */
+    .centrado {
+        text-align: center;
+    }
+
+    .mayusculas {
+        text-transform: uppercase;
+    }
+
+    .sombra {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }</pre>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="demo-title">Ejemplos</div>
+                        <p style="font-size: 24px; font-weight: bold;">Negrita</p>
+                        <p style="font-style: italic;">Cursiva</p>
+                        <p style="text-align: center; background: #f1f5f9; padding: 10px;">Centrado</p>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Legibilidad:</strong>
+                        <ul>
+                            <li>line-height: 1.5-1.8</li>
+                            <li>Tamaño mínimo 16px</li>
+                            <li>Buen contraste</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FLEXBOX -->
+                <div id="flexbox" class="section">
+                    <h2>🔄 Flexbox</h2>
+                    
+                    <div class="theory">
+                        <p>Sistema unidimensional para alinear elementos en fila o columna.</p>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>.flex-container {
+        display: flex;
+        
+        /* Dirección */
+        flex-direction: row;
+        
+        /* Wrap */
+        flex-wrap: wrap;
+        
+        /* Horizontal */
+        justify-content: center;
+        
+        /* Vertical */
+        align-items: center;
+        
+        /* Espacio */
+        gap: 20px;
+    }
+
+    .flex-item {
+        flex: 1;
+    }</pre>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="demo-title">Ejemplos</div>
+                        
+                        <h4>space-between</h4>
+                        <div style="display: flex; justify-content: space-between; background: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                            <div style="background: #667eea; color: white; padding: 15px; border-radius: 5px;">1</div>
+                            <div style="background: #667eea; color: white; padding: 15px; border-radius: 5px;">2</div>
+                            <div style="background: #667eea; color: white; padding: 15px; border-radius: 5px;">3</div>
+                        </div>
+                        
+                        <h4>center</h4>
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100px; background: #f1f5f9; padding: 15px; border-radius: 8px;">
+                            <div style="background: #764ba2; color: white; padding: 15px; border-radius: 5px;">Centrado</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Usa Flexbox para:</strong>
+                        <ul>
+                            <li>Barras de navegación</li>
+                            <li>Alineación vertical</li>
+                            <li>Layouts de una dimensión</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- GRID -->
+                <div id="grid" class="section">
+                    <h2>🎨 CSS Grid</h2>
+                    
+                    <div class="theory">
+                        <p>Sistema bidimensional para layouts complejos.</p>
+                    </div>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>.grid-container {
+        display: grid;
+        
+        /* Columnas */
+        grid-template-columns: repeat(3, 1fr);
+        
+        /* Filas */
+        grid-template-rows: 100px auto;
+        
+        /* Espacio */
+        gap: 20px;
+    }
+
+    /* Responsive */
+    .galeria {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }</pre>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="demo-title">Ejemplo Grid</div>
+                        <div class="grid-demo">
+                            <div class="grid-item">1</div>
+                            <div class="grid-item">2</div>
+                            <div class="grid-item">3</div>
+                            <div class="grid-item">4</div>
+                            <div class="grid-item">5</div>
+                            <div class="grid-item">6</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Flexbox vs Grid:</strong>
+                        <ul>
+                            <li><strong>Flexbox:</strong> Una dimensión</li>
+                            <li><strong>Grid:</strong> Dos dimensiones</li>
+                            <li>Se pueden combinar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- RESPONSIVE -->
+                <div id="responsive" class="section">
+                    <h2>📱 Diseño Responsive</h2>
+                    
+                    <div class="theory">
+                        <p>Adapta tu sitio a cualquier dispositivo.</p>
+                        
+                        <h3 style="margin-top: 20px;">Principios:</h3>
+                        <ul>
+                            <li><strong>Mobile First:</strong> Diseñar para móvil primero</li>
+                            <li><strong>Fluid Grids:</strong> Usar porcentajes</li>
+                            <li><strong>Media Queries:</strong> Adaptar por tamaño</li>
+                        </ul>
+                    </div>
+
+                    <h3>Viewport Meta Tag</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">HTML</div>
+                        <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+                    </div>
+
+                    <h3>Media Queries</h3>
+
+                    <div class="code-example">
+                        <div class="code-label">CSS</div>
+                        <pre>/* Móvil (base) */
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tablet */
+    @media (min-width: 768px) {
+        .container {
+            padding: 30px;
+        }
+        
+        .grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Desktop */
+    @media (min-width: 1024px) {
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }</pre>
+                    </div>
+
+                    <h3>Breakpoints</h3>
+
+                    <div class="theory">
+                        <table>
+                            <tr>
+                                <th>Dispositivo</th>
+                                <th>Breakpoint</th>
+                            </tr>
+                            <tr>
+                                <td>Móvil</td>
+                                <td>320px - 767px</td>
+                            </tr>
+                            <tr>
+                                <td>Tablet</td>
+                                <td>768px - 1023px</td>
+                            </tr>
+                            <tr>
+                                <td>Desktop</td>
+                                <td>1024px+</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Mejores Prácticas:</strong>
+                        <ul>
+                            <li>Diseña Mobile First</li>
+                            <li>Usa unidades relativas</li>
+                            <li>Prueba en dispositivos reales</li>
+                            <li>Optimiza imágenes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- EJERCICIOS -->
+                <div id="ejercicios" class="section">
+                    <h2>🏋️ Ejercicios Prácticos</h2>
+
+                    <div class="exercise">
+                        <h3>Ejercicio 1: Tarjeta de Producto</h3>
+                        <p>Crea una tarjeta con las siguientes propiedades:</p>
+                        <ul>
+                            <li>max-width: 300px</li>
+                            <li>padding: 20px</li>
+                            <li>border-radius: 10px</li>
+                            <li>box-shadow: 0 2px 8px rgba(0,0,0,0.1)</li>
+                            <li>background: #f8fafc</li>
+                        </ul>
+                        
+                        <textarea id="ejercicio1" class="exercise-input" placeholder="Escribe tu código CSS aquí...">.card-producto {
+        /* Tu código aquí */
+    }</textarea>
+                        
+                        <button class="btn" onclick="verificarEjercicio1()">Verificar</button>
+                        <button class="btn btn-reset" onclick="resetEjercicio1()">Reiniciar</button>
+                        <div id="resultado1" class="result"></div>
+                        
+                        <div class="practice-preview">
+                            <div style="max-width: 300px; padding: 20px; border-radius: 10px; background: #f8fafc; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <h3 style="color: #667eea; margin-bottom: 10px;">Producto XYZ</h3>
+                                <p>Descripción del producto</p>
+                                <p style="font-weight: bold; color: #22c55e; margin-top: 10px;">$599.99</p>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Vista previa esperada</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>Ejercicio 2: Layout Flexbox</h3>
+                        <p>Crea un contenedor flexbox con:</p>
+                        <ul>
+                            <li>display: flex</li>
+                            <li>justify-content: space-between</li>
+                            <li>align-items: center</li>
+                            <li>gap: 20px</li>
+                            <li>padding: 30px</li>
+                        </ul>
+                        
+                        <textarea id="ejercicio2" class="exercise-input" placeholder="Escribe tu código CSS aquí...">.flex-container {
+        /* Tu código aquí */
+    }</textarea>
+                        
+                        <button class="btn" onclick="verificarEjercicio2()">Verificar</button>
+                        <button class="btn btn-reset" onclick="resetEjercicio2()">Reiniciar</button>
+                        <div id="resultado2" class="result"></div>
+                        
+                        <div class="practice-preview">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 30px; background: #f1f5f9; border-radius: 10px;">
+                                <div style="background: #667eea; color: white; padding: 20px; border-radius: 8px;">Caja 1</div>
+                                <div style="background: #667eea; color: white; padding: 20px; border-radius: 8px;">Caja 2</div>
+                                <div style="background: #667eea; color: white; padding: 20px; border-radius: 8px;">Caja 3</div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Vista previa esperada</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>Ejercicio 3: Grid Responsive</h3>
+                        <p>Crea una galería con:</p>
+                        <ul>
+                            <li>display: grid</li>
+                            <li>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))</li>
+                            <li>gap: 20px</li>
+                            <li>padding: 20px</li>
+                        </ul>
+                        
+                        <textarea id="ejercicio3" class="exercise-input" placeholder="Escribe tu código CSS aquí...">.galeria {
+        /* Tu código aquí */
+    }</textarea>
+                        
+                        <button class="btn" onclick="verificarEjercicio3()">Verificar</button>
+                        <button class="btn btn-reset" onclick="resetEjercicio3()">Reiniciar</button>
+                        <div id="resultado3" class="result"></div>
+                        
+                        <div class="practice-preview">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; padding: 20px; background: #f1f5f9; border-radius: 10px;">
+                                <div style="background: #667eea; color: white; padding: 30px; text-align: center; border-radius: 8px;">1</div>
+                                <div style="background: #667eea; color: white; padding: 30px; text-align: center; border-radius: 8px;">2</div>
+                                <div style="background: #667eea; color: white; padding: 30px; text-align: center; border-radius: 8px;">3</div>
+                                <div style="background: #667eea; color: white; padding: 30px; text-align: center; border-radius: 8px;">4</div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Vista previa esperada</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>Ejercicio 4: Botón con Hover</h3>
+                        <p>Crea un botón con efecto hover:</p>
+                        <ul>
+                            <li>padding: 15px 30px</li>
+                            <li>background: #667eea</li>
+                            <li>color: white</li>
+                            <li>border-radius: 8px</li>
+                            <li>hover background: #764ba2</li>
+                            <li>transition: 0.3s</li>
+                        </ul>
+                        
+                        <textarea id="ejercicio4" class="exercise-input" placeholder="Escribe tu código CSS aquí...">.boton {
+        /* Tu código aquí */
+    }
+
+    .boton:hover {
+        /* Tu código aquí */
+    }</textarea>
+                        
+                        <button class="btn" onclick="verificarEjercicio4()">Verificar</button>
+                        <button class="btn btn-reset" onclick="resetEjercicio4()">Reiniciar</button>
+                        <div id="resultado4" class="result"></div>
+                        
+                        <div class="practice-preview">
+                            <button style="padding: 15px 30px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 16px;" onmouseover="this.style.background='#764ba2'" onmouseout="this.style.background='#667eea'">
+                                Botón de Ejemplo
+                            </button>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Pasa el cursor sobre el botón</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 6 sobre CSS y Maquetación Web.</p>
+                <p style="margin-top: 10px;">Ahora dominas los fundamentos del diseño web moderno con CSS.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod5.html' class="btn">🚁 Módulo 5: SEO y Accesibilidad</a>
+                    <a href='mod7.html' class="btn">Módulo 7: JavaScript - Fundamentos de Programación 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 6 de 8 | Progreso: 75%
+                </p>
+            </div>
+        </div>
+        <script src="js/mod6.js"></script>
+    </body>
+</html>

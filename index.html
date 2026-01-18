@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Curso completo de HTML, CSS y JavaScript - Aprende desarrollo web desde cero">
+        <meta name="keywords" content="HTML, CSS, JavaScript, desarrollo web, curso, programación">
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">    
+        <title>Curso Completo: HTML, CSS y JavaScript - Maquetación Web</title>
+        <link rel="stylesheet" href="css/index.css">
+    </head>
+    <body>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>🚀 Curso Completo de Desarrollo Web</h1>
+                <p>Aprende HTML, CSS y JavaScript desde cero hasta crear proyectos profesionales</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Módulos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Semanas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Ejercicios</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1</span>
+                        <span class="stat-label">Proyecto Final</span>
+                    </div>
+                </div>
+
+                <div class="badge-container">
+                    <span class="badge">✨ Interactivo</span>
+                    <span class="badge">📱 Responsive</span>
+                    <span class="badge">🎯 Práctico</span>
+                    <span class="badge">🏆 Certificado</span>
+                </div>
+            </div>
+
+            <div class="scroll-indicator" onclick="document.getElementById('modulos').scrollIntoView({behavior: 'smooth'})">
+                <span></span>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Contenido Progresivo</h3>
+                    <p class="feature-description">8 módulos diseñados para llevarte desde cero hasta crear tu portfolio profesional</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3 class="feature-title">Ejemplos Prácticos</h3>
+                    <p class="feature-description">Código real aplicado a la maquetación web moderna con ejemplos interactivos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏋️</div>
+                    <h3 class="feature-title">Ejercicios Integrados</h3>
+                    <p class="feature-description">Practica en cada módulo con ejercicios diseñados para reforzar tu aprendizaje</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Seguimiento Visual</h3>
+                    <p class="feature-description">Monitorea tu progreso con indicadores visuales e interactivos en tiempo real</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <h2>Tu Progreso en el Curso</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Módulos completados</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="courseProgress" style="width: 0%">0%</div>
+            </div>
+            <p style="font-size: 1.1em; margin-top: 20px;" id="progressMessage">¡Comienza tu viaje de aprendizaje ahora!</p>
+        </div>
+
+        <!-- Modules Section -->
+        <div class="container" id="modulos">
+            <h2 class="section-title">Módulos del Curso</h2>
+            <p class="section-subtitle">Ruta de aprendizaje estructurada en 8 semanas</p>
+
+            <div class="modules-grid">
+                <!-- Módulo 1 -->
+                <div class="module-card" onclick="goToModule(1)">
+                    <div class="module-header module-1">
+                        <div class="module-number">01</div>
+                        <div class="module-icon">📝</div>
+                        <h3 class="module-title">Fundamentos HTML</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Aprende la estructura básica de HTML y cómo crear contenido web semántico.</p>
+                        <ul class="module-topics">
+                            <li>Estructura básica de un documento HTML</li>
+                            <li>Etiquetas de texto y jerarquía de contenido</li>
+                            <li>Trabajo con imágenes</li>
+                            <li>Mejores prácticas HTML5</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 1</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 1</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="module-card" onclick="goToModule(2)">
+                    <div class="module-header module-2">
+                        <div class="module-number">02</div>
+                        <div class="module-icon">📋</div>
+                        <h3 class="module-title">Listas y Enlaces</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Domina las listas, navegación y estructura semántica de documentos web.</p>
+                        <ul class="module-topics">
+                            <li>Listas ordenadas y desordenadas</li>
+                            <li>Listas de definición</li>
+                            <li>Enlaces y navegación</li>
+                            <li>Estructura semántica</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 2</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 2</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="module-card" onclick="goToModule(3)">
+                    <div class="module-header module-3">
+                        <div class="module-number">03</div>
+                        <div class="module-icon">📝</div>
+                        <h3 class="module-title">Formularios HTML</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Crea formularios interactivos con validación y diferentes tipos de inputs.</p>
+                        <ul class="module-topics">
+                            <li>Tipos de inputs (text, email, password)</li>
+                            <li>Checkbox, radio buttons y select</li>
+                            <li>Validaciones HTML5</li>
+                            <li>Formularios accesibles</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 3</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 3</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="module-card" onclick="goToModule(4)">
+                    <div class="module-header module-4">
+                        <div class="module-number">04</div>
+                        <div class="module-icon">🎬</div>
+                        <h3 class="module-title">Contenido Multimedia</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Integra imágenes responsive, audio y video en tus proyectos web.</p>
+                        <ul class="module-topics">
+                            <li>Imágenes responsive</li>
+                            <li>Etiquetas de audio</li>
+                            <li>Integración de videos</li>
+                            <li>Optimización multimedia</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 4</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 4</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 5 -->
+                <div class="module-card" onclick="goToModule(5)">
+                    <div class="module-header module-5">
+                        <div class="module-number">05</div>
+                        <div class="module-icon">🔍</div>
+                        <h3 class="module-title">SEO y Accesibilidad</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Optimiza tus sitios para motores de búsqueda y usuarios con discapacidades.</p>
+                        <ul class="module-topics">
+                            <li>Metaetiquetas y SEO</li>
+                            <li>Atributos ARIA</li>
+                            <li>Accesibilidad web</li>
+                            <li>Mejores prácticas</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 5</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 5</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 6 -->
+                <div class="module-card" onclick="goToModule(6)">
+                    <div class="module-header module-6">
+                        <div class="module-number">06</div>
+                        <div class="module-icon">🎨</div>
+                        <h3 class="module-title">CSS y Maquetación</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Diseña layouts modernos con CSS, Flexbox y Grid para sitios responsive.</p>
+                        <ul class="module-topics">
+                            <li>Selectores y propiedades CSS</li>
+                            <li>Flexbox para layouts</li>
+                            <li>CSS Grid avanzado</li>
+                            <li>Diseño responsive</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 6</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 6</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 7 -->
+                <div class="module-card" onclick="goToModule(7)">
+                    <div class="module-header module-7">
+                        <div class="module-number">07</div>
+                        <div class="module-icon">⚡</div>
+                        <h3 class="module-title">JavaScript Fundamentos</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Añade interactividad con JavaScript y manipulación del DOM.</p>
+                        <ul class="module-topics">
+                            <li>Variables y tipos de datos</li>
+                            <li>Condicionales y bucles</li>
+                            <li>Funciones y eventos</li>
+                            <li>Manipulación del DOM</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 7</span>
+                            <span class="module-status status-new">Disponible</span>
+                        </div>
+                        <button class="btn-start">Comenzar Módulo 7</button>
+                    </div>
+                </div>
+
+                <!-- Módulo 8 -->
+                <div class="module-card" onclick="goToModule(8)">
+                    <div class="module-header module-8">
+                        <div class="module-number">08</div>
+                        <div class="module-icon">🏆</div>
+                        <h3 class="module-title">Proyecto Final</h3>
+                    </div>
+                    <div class="module-body">
+                        <p class="module-description">Integra todo lo aprendido creando tu portfolio web profesional completo.</p>
+                        <ul class="module-topics">
+                            <li>Portfolio web responsive</li>
+                            <li>Integración HTML, CSS y JS</li>
+                            <li>Optimización y deployment</li>
+                            <li>Mejores prácticas profesionales</li>
+                        </ul>
+                        <div class="module-meta">
+                            <span class="module-duration">⏱️ Semana 8</span>
+                            <span class="module-status status-new">Proyecto Final</span>
+                        </div>
+                        <button class="btn-start">Comenzar Proyecto</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Section -->
+        <div class="roadmap">
+            <h2>🗺️ Ruta de Aprendizaje de 8 Semanas</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 1-2</span>
+                        <h3>Fundamentos HTML</h3>
+                        <p>Domina la estructura básica de HTML, etiquetas semánticas, listas y enlaces. Aprende a crear documentos web bien estructurados.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 3-4</span>
+                        <h3>Formularios y Multimedia</h3>
+                        <p>Crea formularios interactivos con validación y aprende a integrar contenido multimedia responsive en tus proyectos.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 5</span>
+                        <h3>SEO y Accesibilidad</h3>
+                        <p>Optimiza tus sitios para motores de búsqueda y hazlos accesibles para todos los usuarios.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 6</span>
+                        <h3>CSS y Maquetación Moderna</h3>
+                        <p>Diseña layouts profesionales con Flexbox y Grid. Aprende diseño responsive y animaciones CSS.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 7</span>
+                        <h3>JavaScript Interactivo</h3>
+                        <p>Añade interactividad a tus sitios. Aprende programación en JavaScript y manipulación del DOM.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="week-label">Semana 8</span>
+                        <h3>Proyecto Final Integrador</h3>
+                        <p>Construye tu portfolio profesional integrando HTML, CSS y JavaScript. ¡Tu primer proyecto completo!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>¿Listo para comenzar tu viaje?</h2>
+            <p>Únete a miles de estudiantes que ya están aprendiendo desarrollo web</p>
+            <button class="btn-cta" onclick="startCourse()">🚀 Comenzar Ahora</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Curso Completo de HTML, CSS y JavaScript</strong></p>
+            <p>Maquetación Web Profesional</p>
+            <p style="margin-top: 20px;">&copy; JJ SENA 2026 Todos los derechos reservados</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Diseñado con 💜 para aprender desarrollo web</p>
+        </footer>
+        <script src="js/index.js"></script>
+    </body>
+</html>

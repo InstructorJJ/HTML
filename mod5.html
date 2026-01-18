@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 3 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">     
+        <title>Módulo 5: SEO y Accesibilidad | Curso HTML, CSS y JS</title>
+        <link rel="stylesheet" href="css/mod5.css">
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>📊 Módulo 5: SEO y Accesibilidad</h1>
+                <p class="blanco">Optimización para buscadores y accesibilidad universal</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-text" id="progressText">Progreso: 0%</div>
+            </header>
+
+            <nav>
+                <div class="nav-buttons">
+                    <button class="nav-btn active" onclick="showSection('intro')">Introducción</button>
+                    <button class="nav-btn" onclick="showSection('seo-basico')">SEO Básico</button>
+                    <button class="nav-btn" onclick="showSection('meta-tags')">Meta Tags</button>
+                    <button class="nav-btn" onclick="showSection('accesibilidad')">Accesibilidad</button>
+                    <button class="nav-btn" onclick="showSection('aria')">ARIA</button>
+                    <button class="nav-btn" onclick="showSection('practicas')">Mejores Prácticas</button>
+                    <button class="nav-btn" onclick="showSection('ejercicios')">Ejercicios</button>
+                </div>
+            </nav>
+
+            <main>
+                <!-- INTRODUCCIÓN -->
+                <section id="intro" class="section active">
+                    <h2>🎯 Introducción al Módulo 5</h2>
+                    
+                    <div class="info-box">
+                        <h3>🌟 ¿Qué aprenderás en este módulo?</h3>
+                        <p>En este módulo dominarás dos aspectos fundamentales del desarrollo web profesional:</p>
+                        <ul>
+                            <li><strong>SEO (Search Engine Optimization):</strong> Cómo hacer que tu sitio web sea encontrado en buscadores</li>
+                            <li><strong>Accesibilidad Web:</strong> Cómo crear sitios que todos puedan usar, incluyendo personas con discapacidades</li>
+                        </ul>
+                    </div>
+
+                    <h3>🎓 Objetivos de Aprendizaje</h3>
+                    <ul>
+                        <li>Comprender los fundamentos del SEO y su importancia</li>
+                        <li>Implementar meta tags correctamente para mejorar el posicionamiento</li>
+                        <li>Crear estructura HTML semántica para mejor indexación</li>
+                        <li>Aplicar principios de accesibilidad web (WCAG)</li>
+                        <li>Utilizar atributos ARIA para mejorar la experiencia de usuarios con tecnologías asistivas</li>
+                        <li>Optimizar imágenes y contenido multimedia para SEO y accesibilidad</li>
+                    </ul>
+
+                    <div class="success-box">
+                        <h3>✅ Importancia del SEO y la Accesibilidad</h3>
+                        <p><strong>SEO:</strong> El 93% del tráfico web comienza con un motor de búsqueda. Un buen SEO significa más visitantes y mejores oportunidades.</p>
+                        <p><strong>Accesibilidad:</strong> Más de 1,000 millones de personas tienen algún tipo de discapacidad. Crear sitios accesibles amplía tu audiencia y es un requisito legal en muchos países.</p>
+                    </div>
+
+                    <h3>🗺️ Ruta de este módulo</h3>
+                    <ol>
+                        <li>Fundamentos de SEO y factores de ranking</li>
+                        <li>Meta tags esenciales (title, description, keywords)</li>
+                        <li>Estructura semántica y etiquetas HTML para SEO</li>
+                        <li>Principios de accesibilidad (WCAG)</li>
+                        <li>Atributos ARIA y roles</li>
+                        <li>Navegación por teclado y tecnologías asistivas</li>
+                        <li>Ejercicios prácticos integradores</li>
+                    </ol>
+                </section>
+
+                <!-- SEO BÁSICO -->
+                <section id="seo-basico" class="section">
+                    <h2>🔍 Fundamentos de SEO</h2>
+
+                    <div class="info-box">
+                        <h3>¿Qué es el SEO?</h3>
+                        <p>SEO (Search Engine Optimization) es el conjunto de técnicas para mejorar la visibilidad de un sitio web en los resultados orgánicos de los motores de búsqueda como Google, Bing, etc.</p>
+                    </div>
+
+                    <h3>🎯 Factores Principales de Ranking</h3>
+
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Factor</th>
+                            <th>Descripción</th>
+                            <th>Importancia</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Contenido de calidad</strong></td>
+                            <td>Información relevante, original y valiosa para el usuario</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Palabras clave</strong></td>
+                            <td>Términos de búsqueda relevantes en títulos y contenido</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estructura HTML</strong></td>
+                            <td>Uso correcto de etiquetas semánticas</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velocidad de carga</strong></td>
+                            <td>Tiempo que tarda en cargar el sitio</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mobile-friendly</strong></td>
+                            <td>Adaptabilidad a dispositivos móviles</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backlinks</strong></td>
+                            <td>Enlaces entrantes de otros sitios de calidad</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                    </table>
+
+                    <h3>🏗️ Estructura HTML Semántica para SEO</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">✅ Ejemplo de Estructura Semántica Correcta</div>
+                        <div class="code-block">
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Curso de HTML - Aprende desarrollo web desde cero&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;<code>header</code>&gt;
+            &lt;<code>nav</code>&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#inicio"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#cursos"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/nav&gt;
+        &lt;/header&gt;
+
+        &lt;<code>main</code>&gt;
+            &lt;<code>article</code>&gt;
+                &lt;<code>h1</code>&gt;Aprende HTML desde Cero&lt;/h1&gt;
+                &lt;<code>h2</code>&gt;Fundamentos del Desarrollo Web&lt;/h2&gt;
+                &lt;p&gt;Contenido principal del artículo...&lt;/p&gt;
+            &lt;/article&gt;
+
+            &lt;<code>aside</code>&gt;
+                &lt;h3&gt;Artículos Relacionados&lt;/h3&gt;
+            &lt;/aside&gt;
+        &lt;/main&gt;
+
+        &lt;<code>footer</code>&gt;
+            &lt;p&gt;&copy; 2026 Mi Sitio Web&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h3>⚠️ Errores Comunes de SEO a Evitar</h3>
+                        <ul>
+                            <li><strong>Contenido duplicado:</strong> No copies contenido de otros sitios</li>
+                            <li><strong>Keyword stuffing:</strong> No repitas excesivamente las palabras clave</li>
+                            <li><strong>Textos ocultos:</strong> No ocultes texto solo para SEO</li>
+                            <li><strong>Enlaces rotos:</strong> Verifica que todos los enlaces funcionen</li>
+                            <li><strong>Imágenes sin alt:</strong> Todas las imágenes deben tener texto alternativo</li>
+                        </ul>
+                    </div>
+
+                    <h3>📝 Jerarquía de Encabezados</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">✅ Jerarquía Correcta</div>
+                        <div class="code-block">
+    &lt;<code>h1</code>&gt;Título Principal de la Página&lt;/h1&gt;
+        &lt;<code>h2</code>&gt;Sección Principal 1&lt;/h2&gt;
+            &lt;<code>h3</code>&gt;Subsección 1.1&lt;/h3&gt;
+            &lt;<code>h3</code>&gt;Subsección 1.2&lt;/h3&gt;
+        &lt;<code>h2</code>&gt;Sección Principal 2&lt;/h2&gt;
+            &lt;<code>h3</code>&gt;Subsección 2.1&lt;/h3&gt;
+                        </div>
+                        <p><strong>Reglas importantes:</strong></p>
+                        <ul>
+                            <li>Solo un <code>&lt;h1&gt;</code> por página</li>
+                            <li>No saltar niveles (no pasar de h1 a h3 sin h2)</li>
+                            <li>Incluir palabras clave en los encabezados</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- META TAGS -->
+                <section id="meta-tags" class="section">
+                    <h2>🏷️ Meta Tags Esenciales</h2>
+
+                    <div class="info-box">
+                        <h3>¿Qué son los Meta Tags?</h3>
+                        <p>Los meta tags son etiquetas HTML que proporcionan información sobre la página web a los motores de búsqueda y redes sociales. No son visibles para los usuarios pero son fundamentales para el SEO.</p>
+                    </div>
+
+                    <h3>🎯 Meta Tags Fundamentales</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">1. Title (Título de la Página)</div>
+                        <div class="code-block">
+    &lt;title&gt;Curso de HTML Gratis 2026 | Aprende Desarrollo Web desde Cero&lt;/title&gt;
+                        </div>
+                        <p><strong>Mejores prácticas:</strong></p>
+                        <ul>
+                            <li>Longitud ideal: 50-60 caracteres</li>
+                            <li>Incluir palabras clave principales</li>
+                            <li>Ser descriptivo y atractivo</li>
+                            <li>Único para cada página</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">2. Meta Description</div>
+                        <div class="code-block">
+    &lt;meta name="description" content="Aprende HTML, CSS y JavaScript desde cero con nuestro curso interactivo gratuito. 8 módulos progresivos con ejercicios prácticos y proyectos reales."&gt;
+                        </div>
+                        <p><strong>Mejores prácticas:</strong></p>
+                        <ul>
+                            <li>Longitud ideal: 150-160 caracteres</li>
+                            <li>Resumir el contenido de la página</li>
+                            <li>Incluir llamada a la acción</li>
+                            <li>Ser único para cada página</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">3. Meta Keywords (Menos relevante hoy)</div>
+                        <div class="code-block">
+    &lt;meta name="keywords" content="HTML, CSS, JavaScript, curso web, desarrollo frontend"&gt;
+                        </div>
+                        <p><strong>Nota:</strong> Google ya no usa este meta tag, pero algunos buscadores menores sí.</p>
+                    </div>
+
+                    <h3>🌐 Meta Tags para Redes Sociales</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Open Graph (Facebook, LinkedIn)</div>
+                        <div class="code-block">
+    &lt;!-- Open Graph / Facebook --&gt;
+    &lt;meta property="og:type" content="website"&gt;
+    &lt;meta property="og:url" content="https://www.misitio.com/"&gt;
+    &lt;meta property="og:title" content="Curso de HTML - Aprende Desarrollo Web"&gt;
+    &lt;meta property="og:description" content="Curso interactivo gratuito de HTML, CSS y JavaScript"&gt;
+    &lt;meta property="og:image" content="https://www.misitio.com/imagen-portada.jpg"&gt;
+                        </div>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">Twitter Cards</div>
+                        <div class="code-block">
+    &lt;!-- Twitter --&gt;
+    &lt;meta property="twitter:card" content="summary_large_image"&gt;
+    &lt;meta property="twitter:url" content="https://www.misitio.com/"&gt;
+    &lt;meta property="twitter:title" content="Curso de HTML - Aprende Desarrollo Web"&gt;
+    &lt;meta property="twitter:description" content="Curso interactivo gratuito de HTML, CSS y JavaScript"&gt;
+    &lt;meta property="twitter:image" content="https://www.misitio.com/imagen-portada.jpg"&gt;
+                        </div>
+                    </div>
+
+                    <h3>📱 Meta Tags Técnicos</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Meta Tags Importantes Adicionales</div>
+                        <div class="code-block">
+    &lt;!-- Conjunto de caracteres --&gt;
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;!-- Viewport para diseño responsive --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;!-- Control de robots de búsqueda --&gt;
+    &lt;meta name="robots" content="index, follow"&gt;
+
+    &lt;!-- Autor --&gt;
+    &lt;meta name="author" content="Tu Nombre"&gt;
+
+    &lt;!-- Idioma del contenido --&gt;
+    &lt;html lang="es"&gt;
+
+    &lt;!-- Canonical URL (para evitar contenido duplicado) --&gt;
+    &lt;link rel="canonical" href="https://www.misitio.com/pagina-principal"&gt;
+                        </div>
+                    </div>
+
+                    <div class="success-box">
+                        <h3>✅ Plantilla Completa de Meta Tags</h3>
+                        <div class="code-block">
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        
+        &lt;!-- SEO Básico --&gt;
+        &lt;title&gt;Tu Título Optimizado - Marca&lt;/title&gt;
+        &lt;meta name="description" content="Descripción atractiva de 150-160 caracteres"&gt;
+        &lt;meta name="keywords" content="palabra1, palabra2, palabra3"&gt;
+        &lt;meta name="author" content="Tu Nombre"&gt;
+        &lt;meta name="robots" content="index, follow"&gt;
+        
+        &lt;!-- Open Graph --&gt;
+        &lt;meta property="og:type" content="website"&gt;
+        &lt;meta property="og:url" content="https://www.tusitio.com/"&gt;
+        &lt;meta property="og:title" content="Tu Título para Redes Sociales"&gt;
+        &lt;meta property="og:description" content="Tu descripción para redes"&gt;
+        &lt;meta property="og:image" content="https://www.tusitio.com/imagen.jpg"&gt;
+        
+        &lt;!-- Twitter --&gt;
+        &lt;meta property="twitter:card" content="summary_large_image"&gt;
+        &lt;meta property="twitter:url" content="https://www.tusitio.com/"&gt;
+        &lt;meta property="twitter:title" content="Tu Título para Twitter"&gt;
+        &lt;meta property="twitter:description" content="Tu descripción para Twitter"&gt;
+        &lt;meta property="twitter:image" content="https://www.tusitio.com/imagen.jpg"&gt;
+        
+        &lt;!-- Canonical --&gt;
+        &lt;link rel="canonical" href="https://www.tusitio.com/pagina"&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;!-- Contenido --&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACCESIBILIDAD -->
+                <section id="accesibilidad" class="section">
+                    <h2>♿ Accesibilidad Web (WCAG)</h2>
+
+                    <div class="info-box">
+                        <h3>¿Qué es la Accesibilidad Web?</h3>
+                        <p>La accesibilidad web significa que sitios web, herramientas y tecnologías están diseñados para que personas con discapacidades puedan usarlos. Esto incluye personas con discapacidades visuales, auditivas, motoras, cognitivas y más.</p>
+                    </div>
+
+                    <h3>🎯 Principios WCAG (Web Content Accessibility Guidelines)</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Los 4 Principios POUR</div>
+                        <table class="comparison-table">
+                            <tr>
+                                <th>Principio</th>
+                                <th>Descripción</th>
+                                <th>Ejemplos</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Perceptible</strong></td>
+                                <td>La información debe ser presentada de forma que los usuarios puedan percibirla</td>
+                                <td>Texto alternativo en imágenes, subtítulos en videos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operable</strong></td>
+                                <td>Los usuarios deben poder operar la interfaz</td>
+                                <td>Navegación por teclado, tiempo suficiente para leer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comprensible</strong></td>
+                                <td>La información y operación deben ser comprensibles</td>
+                                <td>Lenguaje claro, comportamiento predecible</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Robusto</strong></td>
+                                <td>El contenido debe ser compatible con diferentes tecnologías</td>
+                                <td>HTML válido, compatible con lectores de pantalla</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <h3>🖼️ Texto Alternativo en Imágenes</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">✅ Ejemplos Correctos de Texto Alternativo</div>
+                        <div class="code-block">
+    &lt;!-- Imagen informativa --&gt;
+    &lt;img src="logo.png" alt="Logo de Mi Empresa - Desarrollo Web"&gt;
+
+    &lt;!-- Imagen decorativa --&gt;
+    &lt;img src="decoracion.png" alt=""&gt;
+
+    &lt;!-- Imagen con función --&gt;
+    &lt;img src="buscar.png" alt="Buscar en el sitio"&gt;
+
+    &lt;!-- Imagen compleja --&gt;
+    &lt;img src="grafico-ventas.png" 
+        alt="Gráfico de barras que muestra el crecimiento de ventas del 25% en 2025"&gt;
+
+    &lt;!-- Imagen dentro de un enlace --&gt;
+    &lt;a href="inicio.html"&gt;
+        &lt;img src="home.png" alt="Ir a la página de inicio"&gt;
+    &lt;/a&gt;
+                        </div>
+                        <p><strong>Reglas para texto alternativo:</strong></p>
+                        <ul>
+                            <li>Ser descriptivo y conciso</li>
+                            <li>No usar "imagen de" o "foto de"</li>
+                            <li>Imágenes decorativas: usar alt=""</li>
+                            <li>Describir la función, no solo la apariencia</li>
+                            <li>Máximo 125 caracteres recomendados</li>
+                        </ul>
+                    </div>
+
+                    <h3>⌨️ Navegación por Teclado</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Elementos Navegables y Orden de Tabulación</div>
+                        <div class="code-block">
+    &lt;!-- Orden de tabulación natural --&gt;
+    &lt;form&gt;
+        &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+        &lt;input type="text" id="nombre" name="nombre"&gt;
+        
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email"&gt;
+        
+        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;!-- Orden de tabulación personalizado (usar con precaución) --&gt;
+    &lt;input type="text" tabindex="1"&gt;
+    &lt;input type="text" tabindex="3"&gt;
+    &lt;input type="text" tabindex="2"&gt;
+
+    &lt;!-- Hacer elementos div focalizables --&gt;
+    &lt;div tabindex="0" role="button" onclick="hacerAlgo()"&gt;
+        Botón personalizado
+    &lt;/div&gt;
+                        </div>
+                        <p><strong>Teclas de navegación importantes:</strong></p>
+                        <ul>
+                            <li><strong>Tab:</strong> Navegar hacia adelante</li>
+                            <li><strong>Shift + Tab:</strong> Navegar hacia atrás</li>
+                            <li><strong>Enter:</strong> Activar enlaces y botones</li>
+                            <li><strong>Espacio:</strong> Activar botones y checkboxes</li>
+                            <li><strong>Flechas:</strong> Navegar en menús y radio buttons</li>
+                        </ul>
+                    </div>
+
+                    <h3>🎨 Contraste de Color</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Niveles de Contraste WCAG</div>
+                        <table class="comparison-table">
+                            <tr>
+                                <th>Nivel</th>
+                                <th>Contraste Mínimo</th>
+                                <th>Aplicación</th>
+                            </tr>
+                            <tr>
+                                <td><strong>AA (Normal)</strong></td>
+                                <td>4.5:1</td>
+                                <td>Texto normal (menos de 18pt o 14pt negrita)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AA (Grande)</strong></td>
+                                <td>3:1</td>
+                                <td>Texto grande (18pt o más, o 14pt negrita)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AAA (Normal)</strong></td>
+                                <td>7:1</td>
+                                <td>Nivel mejorado para texto normal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AAA (Grande)</strong></td>
+                                <td>4.5:1</td>
+                                <td>Nivel mejorado para texto grande</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="warning-box">
+                        <h3>⚠️ Errores Comunes de Accesibilidad</h3>
+                        <ul>
+                            <li>❌ Imágenes sin texto alternativo</li>
+                            <li>❌ Formularios sin etiquetas &lt;label&gt;</li>
+                            <li>❌ Bajo contraste de color</li>
+                            <li>❌ Usar solo color para transmitir información</li>
+                            <li>❌ Videos sin subtítulos</li>
+                            <li>❌ Estructura de encabezados incorrecta</li>
+                            <li>❌ Enlaces con texto "clic aquí"</li>
+                            <li>❌ Contenido no navegable por teclado</li>
+                        </ul>
+                    </div>
+
+                    <h3>📝 Formularios Accesibles</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">✅ Formulario con Buena Accesibilidad</div>
+                        <div class="code-block">
+    &lt;form&gt;
+        &lt;!-- Etiqueta asociada correctamente --&gt;
+        &lt;label for="nombre"&gt;Nombre completo:&lt;/label&gt;
+        &lt;input type="text" 
+            id="nombre" 
+            name="nombre" 
+            required 
+            aria-required="true"
+            aria-describedby="nombre-ayuda"&gt;
+        &lt;span id="nombre-ayuda" class="ayuda"&gt;
+            Ingresa tu nombre y apellido
+        &lt;/span&gt;
+        
+        &lt;!-- Grupo de radio buttons --&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;Selecciona tu nivel:&lt;/legend&gt;
+            &lt;input type="radio" id="principiante" name="nivel" value="principiante"&gt;
+            &lt;label for="principiante"&gt;Principiante&lt;/label&gt;
+            
+            &lt;input type="radio" id="intermedio" name="nivel" value="intermedio"&gt;
+            &lt;label for="intermedio"&gt;Intermedio&lt;/label&gt;
+            
+            &lt;input type="radio" id="avanzado" name="nivel" value="avanzado"&gt;
+            &lt;label for="avanzado"&gt;Avanzado&lt;/label&gt;
+        &lt;/fieldset&gt;
+        
+        &lt;!-- Mensajes de error accesibles --&gt;
+        &lt;input type="email" 
+            id="email" 
+            name="email" 
+            aria-invalid="true"
+            aria-describedby="error-email"&gt;
+        &lt;span id="error-email" role="alert" class="error"&gt;
+            Por favor ingresa un email válido
+        &lt;/span&gt;
+        
+        &lt;button type="submit"&gt;Enviar formulario&lt;/button&gt;
+    &lt;/form&gt;
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ARIA -->
+                <section id="aria" class="section">
+                    <h2>🎭 ARIA (Accessible Rich Internet Applications)</h2>
+
+                    <div class="info-box">
+                        <h3>¿Qué es ARIA?</h3>
+                        <p>ARIA es un conjunto de atributos especiales que se pueden agregar a elementos HTML para proporcionar información adicional a las tecnologías asistivas (como lectores de pantalla) sobre el rol, estado y propiedades de los elementos.</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h3>⚠️ Primera Regla de ARIA</h3>
+                        <p><strong>"No uses ARIA si puedes usar HTML semántico nativo"</strong></p>
+                        <p>Usa elementos HTML nativos cuando sea posible. ARIA es para cuando HTML no es suficiente.</p>
+                    </div>
+
+                    <h3>🎯 Atributos ARIA Principales</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">1. Roles (role)</div>
+                        <div class="code-block">
+    &lt;!-- Roles de landmark (navegación) --&gt;
+    &lt;div role="navigation"&gt;...&lt;/div&gt;  &lt;!-- Mejor usar &lt;nav&gt; --&gt;
+    &lt;div role="main"&gt;...&lt;/div&gt;         &lt;!-- Mejor usar &lt;main&gt; --&gt;
+    &lt;div role="banner"&gt;...&lt;/div&gt;      &lt;!-- Mejor usar &lt;header&gt; --&gt;
+    &lt;div role="contentinfo"&gt;...&lt;/div&gt; &lt;!-- Mejor usar &lt;footer&gt; --&gt;
+
+    &lt;!-- Roles de widget --&gt;
+    &lt;div role="button"&gt;Clic aquí&lt;/div&gt;
+    &lt;div role="tab"&gt;Pestaña 1&lt;/div&gt;
+    &lt;div role="dialog"&gt;Modal&lt;/div&gt;
+    &lt;div role="alert"&gt;Mensaje importante&lt;/div&gt;
+
+    &lt;!-- Roles de estructura --&gt;
+    &lt;div role="list"&gt;
+        &lt;div role="listitem"&gt;Item 1&lt;/div&gt;
+        &lt;div role="listitem"&gt;Item 2&lt;/div&gt;
+    &lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">2. Estados (aria-*)</div>
+                        <div class="code-block">
+    &lt;!-- Estado de expansión --&gt;
+    &lt;button aria-expanded="false" aria-controls="menu"&gt;
+        Menú
+    &lt;/button&gt;
+    &lt;ul id="menu" aria-hidden="true"&gt;
+        &lt;li&gt;Opción 1&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;!-- Estado de selección --&gt;
+    &lt;div role="tab" aria-selected="true"&gt;Tab activo&lt;/div&gt;
+    &lt;div role="tab" aria-selected="false"&gt;Tab inactivo&lt;/div&gt;
+
+    &lt;!-- Estado de validación --&gt;
+    &lt;input type="text" aria-invalid="true" aria-describedby="error"&gt;
+    &lt;span id="error"&gt;Este campo es requerido&lt;/span&gt;
+
+    &lt;!-- Estado de carga --&gt;
+    &lt;div aria-busy="true"&gt;Cargando contenido...&lt;/div&gt;
+
+    &lt;!-- Estado deshabilitado --&gt;
+    &lt;button aria-disabled="true"&gt;No disponible&lt;/button&gt;
+                        </div>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">3. Propiedades (aria-*)</div>
+                        <div class="code-block">
+    &lt;!-- Etiqueta y descripción --&gt;
+    &lt;button aria-label="Cerrar ventana"&gt;X&lt;/button&gt;
+    &lt;button aria-labelledby="titulo-boton"&gt;
+        &lt;span id="titulo-boton"&gt;Guardar cambios&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;input type="text" aria-describedby="ayuda"&gt;
+    &lt;span id="ayuda"&gt;Mínimo 8 caracteres&lt;/span&gt;
+
+    &lt;!-- Requerido --&gt;
+    &lt;input type="text" aria-required="true"&gt;
+
+    &lt;!-- Valor actual --&gt;
+    &lt;div role="slider" 
+        aria-valuenow="50" 
+        aria-valuemin="0" 
+        aria-valuemax="100"&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Controles relacionados --&gt;
+    &lt;button aria-controls="panel1"&gt;Ver panel&lt;/button&gt;
+    &lt;div id="panel1"&gt;Contenido del panel&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <h3>🔗 Live Regions (Regiones Dinámicas)</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Anunciar Cambios Dinámicos</div>
+                        <div class="code-block">
+    &lt;!-- Anuncios corteses (no interrumpen) --&gt;
+    &lt;div aria-live="polite" aria-atomic="true"&gt;
+        Se guardaron los cambios correctamente
+    &lt;/div&gt;
+
+    &lt;!-- Anuncios asertivos (interrumpen) --&gt;
+    &lt;div aria-live="assertive" role="alert"&gt;
+        ¡Error! Debes completar todos los campos
+    &lt;/div&gt;
+
+    &lt;!-- Región de estado --&gt;
+    &lt;div role="status" aria-live="polite"&gt;
+        3 elementos en el carrito
+    &lt;/div&gt;
+
+    &lt;!-- Timer --&gt;
+    &lt;div role="timer" aria-live="off"&gt;
+        Tiempo restante: 10:00
+    &lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <h3>📋 Ejemplos Prácticos Completos</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Menú Desplegable Accesible</div>
+                        <div class="code-block">
+    &lt;nav role="navigation" aria-label="Menú principal"&gt;
+        &lt;button 
+            id="menu-button"
+            aria-expanded="false" 
+            aria-controls="menu-list"
+            aria-haspopup="true"&gt;
+            Menú
+        &lt;/button&gt;
+        
+        &lt;ul id="menu-list" role="menu" aria-hidden="true"&gt;
+            &lt;li role="none"&gt;
+                &lt;a href="#inicio" role="menuitem"&gt;Inicio&lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li role="none"&gt;
+                &lt;a href="#servicios" role="menuitem"&gt;Servicios&lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li role="none"&gt;
+                &lt;a href="#contacto" role="menuitem"&gt;Contacto&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;script&gt;
+    const button = document.getElementById('menu-button');
+    const menu = document.getElementById('menu-list');
+
+    button.addEventListener('click', function() {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', !expanded);
+        menu.setAttribute('aria-hidden', expanded);
+    });
+    &lt;/script&gt;
+                        </div>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">Modal Accesible</div>
+                        <div class="code-block">
+    &lt;button onclick="abrirModal()"&gt;Abrir Modal&lt;/button&gt;
+
+    &lt;div 
+        id="modal" 
+        role="dialog" 
+        aria-modal="true"
+        aria-labelledby="modal-titulo"
+        aria-describedby="modal-descripcion"
+        style="display: none;"&gt;
+        
+        &lt;h2 id="modal-titulo"&gt;Título del Modal&lt;/h2&gt;
+        
+        &lt;p id="modal-descripcion"&gt;
+            Este es el contenido del modal
+        &lt;/p&gt;
+        
+        &lt;button onclick="cerrarModal()" aria-label="Cerrar modal"&gt;
+            X
+        &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+    function abrirModal() {
+        document.getElementById('modal').style.display = 'block';
+        document.getElementById('modal').focus();
+    }
+
+    function cerrarModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+    &lt;/script&gt;
+                        </div>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">Pestañas (Tabs) Accesibles</div>
+                        <div class="code-block">
+    &lt;div class="tabs"&gt;
+        &lt;div role="tablist" aria-label="Secciones del curso"&gt;
+            &lt;button role="tab" 
+                    aria-selected="true" 
+                    aria-controls="panel1"
+                    id="tab1"&gt;
+                HTML
+            &lt;/button&gt;
+            &lt;button role="tab" 
+                    aria-selected="false" 
+                    aria-controls="panel2"
+                    id="tab2"&gt;
+                CSS
+            &lt;/button&gt;
+            &lt;button role="tab" 
+                    aria-selected="false" 
+                    aria-controls="panel3"
+                    id="tab3"&gt;
+                JavaScript
+            &lt;/button&gt;
+        &lt;/div&gt;
+        
+        &lt;div role="tabpanel" 
+            id="panel1" 
+            aria-labelledby="tab1"&gt;
+            Contenido de HTML
+        &lt;/div&gt;
+        
+        &lt;div role="tabpanel" 
+            id="panel2" 
+            aria-labelledby="tab2" 
+            hidden&gt;
+            Contenido de CSS
+        &lt;/div&gt;
+        
+        &lt;div role="tabpanel" 
+            id="panel3" 
+            aria-labelledby="tab3" 
+            hidden&gt;
+            Contenido de JavaScript
+        &lt;/div&gt;
+    &lt;/div&gt;
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MEJORES PRÁCTICAS -->
+                <section id="practicas" class="section">
+                    <h2>⭐ Mejores Prácticas SEO y Accesibilidad</h2>
+
+                    <h3>✅ Checklist de SEO</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Verificación Completa de SEO</div>
+                        <ul class="checklist">
+                            <li>
+                                <input type="checkbox" id="seo1">
+                                <label for="seo1">Título único y descriptivo (50-60 caracteres)</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo2">
+                                <label for="seo2">Meta description atractiva (150-160 caracteres)</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo3">
+                                <label for="seo3">Un solo &lt;h1&gt; por página con palabra clave principal</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo4">
+                                <label for="seo4">Jerarquía de encabezados correcta (h1 → h2 → h3)</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo5">
+                                <label for="seo5">URLs amigables y descriptivas</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo6">
+                                <label for="seo6">Todas las imágenes tienen atributo alt descriptivo</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo7">
+                                <label for="seo7">Enlaces internos bien estructurados</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo8">
+                                <label for="seo8">Sitemap.xml creado y enviado a Google Search Console</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo9">
+                                <label for="seo9">Robots.txt configurado correctamente</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo10">
+                                <label for="seo10">Sitio responsive y mobile-friendly</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo11">
+                                <label for="seo11">Velocidad de carga optimizada (menos de 3 segundos)</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo12">
+                                <label for="seo12">Certificado SSL instalado (HTTPS)</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo13">
+                                <label for="seo13">Canonical tags para evitar contenido duplicado</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo14">
+                                <label for="seo14">Open Graph y Twitter Cards implementados</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="seo15">
+                                <label for="seo15">Contenido original, relevante y de calidad</label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h3>♿ Checklist de Accesibilidad</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Verificación Completa de Accesibilidad</div>
+                        <ul class="checklist">
+                            <li>
+                                <input type="checkbox" id="a11y1">
+                                <label for="a11y1">Todas las imágenes tienen texto alternativo apropiado</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y2">
+                                <label for="a11y2">Contraste de color mínimo de 4.5:1 para texto normal</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y3">
+                                <label for="a11y3">Sitio completamente navegable por teclado</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y4">
+                                <label for="a11y4">Focus visible en todos los elementos interactivos</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y5">
+                                <label for="a11y5">Formularios con etiquetas &lt;label&gt; asociadas</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y6">
+                                <label for="a11y6">Estructura semántica HTML5 correcta</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y7">
+                                <label for="a11y7">Atributo lang en la etiqueta &lt;html&gt;</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y8">
+                                <label for="a11y8">Videos con subtítulos y transcripciones</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y9">
+                                <label for="a11y9">Enlaces descriptivos (evitar "clic aquí")</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y10">
+                                <label for="a11y10">Mensajes de error claros y asociados a campos</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y11">
+                                <label for="a11y11">Roles ARIA cuando HTML nativo no es suficiente</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y12">
+                                <label for="a11y12">Contenido dinámico anunciado con aria-live</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y13">
+                                <label for="a11y13">Sin timeout automático o con opción de extender</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y14">
+                                <label for="a11y14">Texto redimensionable hasta 200% sin pérdida de funcionalidad</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="a11y15">
+                                <label for="a11y15">Probado con lector de pantalla (NVDA, JAWS o VoiceOver)</label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h3>🛠️ Herramientas Recomendadas</h3>
+
+                    <div class="example-container">
+                        <div class="example-title">Herramientas para SEO</div>
+                        <ul>
+                            <li><strong>Google Search Console:</strong> Monitorear rendimiento en Google</li>
+                            <li><strong>Google PageSpeed Insights:</strong> Analizar velocidad de carga</li>
+                            <li><strong>Screaming Frog:</strong> Auditoría técnica de SEO</li>
+                            <li><strong>Yoast SEO:</strong> Plugin para WordPress</li>
+                            <li><strong>Ahrefs / SEMrush:</strong> Análisis de keywords y competencia</li>
+                            <li><strong>Google Analytics:</strong> Analítica web y comportamiento de usuarios</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-container">
+                        <div class="example-title">Herramientas para Accesibilidad</div>
+                        <ul>
+                            <li><strong>WAVE (WebAIM):</strong> Evaluador de accesibilidad web</li>
+                            <li><strong>axe DevTools:</strong> Extensión de Chrome para auditorías</li>
+                            <li><strong>Lighthouse (Chrome DevTools):</strong> Auditorías automáticas</li>
+                            <li><strong>Color Contrast Analyzer:</strong> Verificar contraste de colores</li>
+                            <li><strong>NVDA / JAWS:</strong> Lectores de pantalla para pruebas</li>
+                            <li><strong>VoiceOver:</strong> Lector de pantalla de macOS/iOS</li>
+                            <li><strong>AChecker:</strong> Validador de accesibilidad online</li>
+                        </ul>
+                    </div>
+
+                    <h3>📊 Niveles de Conformidad WCAG</h3>
+
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Nivel</th>
+                            <th>Descripción</th>
+                            <th>Recomendación</th>
+                        </tr>
+                        <tr>
+                            <td><strong>A</strong></td>
+                            <td>Nivel básico de accesibilidad</td>
+                            <td>Mínimo indispensable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AA</strong></td>
+                            <td>Nivel intermedio (recomendado)</td>
+                            <td>⭐ Objetivo estándar para la mayoría de sitios</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AAA</strong></td>
+                            <td>Nivel más alto de accesibilidad</td>
+                            <td>Para sitios gubernamentales o con requisitos especiales</td>
+                        </tr>
+                    </table>
+
+                    <div class="success-box">
+                        <h3>🎯 Consejo Professional</h3>
+                        <p>Integra SEO y accesibilidad desde el inicio del proyecto, no como una mejora posterior. Muchas prácticas de accesibilidad también benefician al SEO:</p>
+                        <ul>
+                            <li>Texto alternativo en imágenes ayuda a SEO y usuarios ciegos</li>
+                            <li>Estructura semántica mejora indexación y navegación</li>
+                            <li>Enlaces descriptivos benefician a SEO y accesibilidad</li>
+                            <li>Contenido claro y bien estructurado ayuda a todos</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="ejercicios" class="section">
+                    <h2>🏋️ Ejercicios Prácticos</h2>
+
+                    <div class="exercise">
+                        <h3>📝 Ejercicio 1: Optimización de SEO Básico</h3>
+                        <p><strong>Objetivo:</strong> Optimizar una página HTML básica para SEO</p>
+                        
+                        <p><strong>Tarea:</strong></p>
+                        <ol>
+                            <li>Crea una página HTML sobre "Recetas de Cocina Saludable"</li>
+                            <li>Implementa todos los meta tags esenciales</li>
+                            <li>Usa una jerarquía de encabezados correcta</li>
+                            <li>Incluye al menos 3 imágenes con alt text descriptivo</li>
+                            <li>Agrega meta tags de Open Graph para redes sociales</li>
+                        </ol>
+
+                        <p><strong>Estructura mínima requerida:</strong></p>
+                        <div class="code-block">
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;!-- Tu código de meta tags aquí --&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;header&gt;
+            &lt;h1&gt;[Tu título principal]&lt;/h1&gt;
+            &lt;nav&gt;[Tu navegación]&lt;/nav&gt;
+        &lt;/header&gt;
+        
+        &lt;main&gt;
+            &lt;article&gt;
+                &lt;h2&gt;[Sección 1]&lt;/h2&gt;
+                &lt;!-- Contenido --&gt;
+            &lt;/article&gt;
+        &lt;/main&gt;
+        
+        &lt;footer&gt;[Tu pie de página]&lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+                        </div>
+
+                        <p><strong>Criterios de evaluación:</strong></p>
+                        <ul>
+                            <li>✅ Title tag descriptivo (50-60 caracteres)</li>
+                            <li>✅ Meta description atractiva (150-160 caracteres)</li>
+                            <li>✅ Un solo h1 con palabra clave principal</li>
+                            <li>✅ Jerarquía de encabezados correcta</li>
+                            <li>✅ Todas las imágenes con alt text</li>
+                            <li>✅ Open Graph tags implementados</li>
+                        </ul>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>📝 Ejercicio 2: Formulario Accesible</h3>
+                        <p><strong>Objetivo:</strong> Crear un formulario de contacto completamente accesible</p>
+                        
+                        <p><strong>Tarea:</strong></p>
+                        <ol>
+                            <li>Crea un formulario de contacto con los siguientes campos:</li>
+                            <ul>
+                                <li>Nombre completo (requerido)</li>
+                                <li>Email (requerido)</li>
+                                <li>Teléfono (opcional)</li>
+                                <li>Asunto (select con 3 opciones)</li>
+                                <li>Mensaje (textarea, requerido)</li>
+                                <li>Checkbox de aceptación de términos</li>
+                            </ul>
+                            <li>Asocia correctamente todos los labels</li>
+                            <li>Agrega mensajes de ayuda con aria-describedby</li>
+                            <li>Implementa validación accesible con aria-invalid</li>
+                            <li>Asegura que sea navegable por teclado</li>
+                        </ol>
+
+                        <p><strong>Ejemplo de campo requerido:</strong></p>
+                        <div class="code-block">
+    &lt;div class="campo"&gt;
+        &lt;label for="nombre"&gt;Nombre completo: *&lt;/label&gt;
+        &lt;input type="text" 
+            id="nombre" 
+            name="nombre" 
+            required 
+            aria-required="true"
+            aria-describedby="nombre-ayuda"&gt;
+        &lt;span id="nombre-ayuda" class="ayuda"&gt;
+            Ingresa tu nombre y apellido
+        &lt;/span&gt;
+    &lt;/div&gt;
+                        </div>
+
+                        <p><strong>Criterios de evaluación:</strong></p>
+                        <ul>
+                            <li>✅ Todos los campos tienen &lt;label&gt; asociado</li>
+                            <li>✅ Campos requeridos marcados con required y aria-required</li>
+                            <li>✅ Mensajes de ayuda con aria-describedby</li>
+                            <li>✅ Contraste de color adecuado (mínimo 4.5:1)</li>
+                            <li>✅ Focus visible en todos los campos</li>
+                            <li>✅ Completamente navegable por teclado</li>
+                        </ul>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>📝 Ejercicio 3: Componente con ARIA</h3>
+                        <p><strong>Objetivo:</strong> Crear un acordeón accesible con ARIA</p>
+                        
+                        <p><strong>Tarea:</strong></p>
+                        <ol>
+                            <li>Crea un componente acordeón con 3 secciones:</li>
+                            <ul>
+                                <li>¿Qué es HTML?</li>
+                                <li>¿Qué es CSS?</li>
+                                <li>¿Qué es JavaScript?</li>
+                            </ul>
+                            <li>Implementa los atributos ARIA correctos:</li>
+                            <ul>
+                                <li>aria-expanded para indicar estado</li>
+                                <li>aria-controls para relacionar botón y contenido</li>
+                                <li>aria-hidden en contenido colapsado</li>
+                            </ul>
+                            <li>Agrega funcionalidad con JavaScript</li>
+                            <li>Asegura navegación por teclado (Tab, Enter, Espacio)</li>
+                        </ol>
+
+                        <p><strong>Estructura base:</strong></p>
+                        <div class="code-block">
+    &lt;div class="acordeon"&gt;
+        &lt;!-- Sección 1 --&gt;
+        &lt;div class="acordeon-item"&gt;
+            &lt;button 
+                class="acordeon-boton"
+                aria-expanded="false" 
+                aria-controls="panel1"
+                id="boton1"&gt;
+                ¿Qué es HTML?
+            &lt;/button&gt;
+            &lt;div 
+                id="panel1" 
+                class="acordeon-panel"
+                aria-labelledby="boton1"
+                aria-hidden="true"&gt;
+                HTML es el lenguaje de marcado...
+            &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;!-- Repite para las otras secciones --&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+    // Tu código JavaScript aquí
+    const botones = document.querySelectorAll('.acordeon-boton');
+
+    botones.forEach(boton => {
+        boton.addEventListener('click', function() {
+            // Lógica para expandir/colapsar
+        });
+    });
+    &lt;/script&gt;
+                        </div>
+
+                        <p><strong>Criterios de evaluación:</strong></p>
+                        <ul>
+                            <li>✅ Atributos aria-expanded actualizados correctamente</li>
+                            <li>✅ aria-controls relaciona botón con panel</li>
+                            <li>✅ aria-hidden se actualiza al expandir/colapsar</li>
+                            <li>✅ Funciona con clic y teclado (Enter/Espacio)</li>
+                            <li>✅ Focus visible y orden lógico de tabulación</li>
+                        </ul>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>📝 Ejercicio 4: Auditoría Completa</h3>
+                        <p><strong>Objetivo:</strong> Realizar una auditoría de SEO y accesibilidad</p>
+                        
+                        <p><strong>Tarea:</strong></p>
+                        <ol>
+                            <li>Descarga e instala la extensión WAVE o Lighthouse</li>
+                            <li>Escoge un sitio web público (puede ser uno de tus proyectos anteriores)</li>
+                            <li>Realiza una auditoría completa</li>
+                            <li>Documenta al menos 10 problemas encontrados</li>
+                            <li>Propón soluciones específicas para cada problema</li>
+                            <li>Implementa las correcciones en una versión mejorada</li>
+                        </ol>
+
+                        <p><strong>Formato del reporte:</strong></p>
+                        <div class="code-block">
+    AUDITORÍA SEO Y ACCESIBILIDAD
+    =============================
+
+    Sitio analizado: [URL]
+    Fecha: [DD/MM/AAAA]
+    Herramienta: [WAVE/Lighthouse/etc]
+
+    PROBLEMAS ENCONTRADOS:
+    ----------------------
+
+    1. [Categoría: SEO/Accesibilidad]
+    Problema: [Descripción]
+    Severidad: [Alta/Media/Baja]
+    Solución: [Cómo corregirlo]
+    
+    2. [...]
+
+    PUNTUACIÓN INICIAL:
+    - SEO: [0-100]
+    - Accesibilidad: [0-100]
+    - Performance: [0-100]
+
+    PUNTUACIÓN DESPUÉS DE CORRECCIONES:
+    - SEO: [0-100]
+    - Accesibilidad: [0-100]
+    - Performance: [0-100]
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <h3>📝 Ejercicio 5: Proyecto Integrador</h3>
+                        <p><strong>Objetivo:</strong> Crear una landing page optimizada para SEO y accesible</p>
+                        
+                        <p><strong>Tarea:</strong></p>
+                        <ol>
+                            <li>Crea una landing page para un curso online (tema libre)</li>
+                            <li>La página debe incluir:</li>
+                            <ul>
+                                <li>Header con navegación</li>
+                                <li>Hero section con CTA</li>
+                                <li>Sección de beneficios (3 columnas)</li>
+                                <li>Testimonios (carrusel accesible)</li>
+                                <li>Formulario de registro</li>
+                                <li>Footer con enlaces</li>
+                            </ul>
+                            <li>Implementa TODOS los principios de SEO aprendidos</li>
+                            <li>Asegura accesibilidad WCAG nivel AA</li>
+                            <li>Agrega esquema de datos estructurados (JSON-LD)</li>
+                        </ol>
+
+                        <p><strong>Requisitos técnicos:</strong></p>
+                        <ul>
+                            <li>✅ Meta tags completos (SEO + redes sociales)</li>
+                            <li>✅ Estructura semántica HTML5</li>
+                            <li>✅ Jerarquía de encabezados correcta</li>
+                            <li>✅ Todas las imágenes con alt text</li>
+                            <li>✅ Contraste de color WCAG AA</li>
+                            <li>✅ Navegación por teclado completa</li>
+                            <li>✅ ARIA donde sea necesario</li>
+                            <li>✅ Formulario accesible</li>
+                            <li>✅ Responsive design</li>
+                            <li>✅ Puntuación Lighthouse > 90 en accesibilidad</li>
+                        </ul>
+
+                        <p><strong>Bonus:</strong></p>
+                        <ul>
+                            <li>🌟 Implementar datos estructurados (schema.org)</li>
+                            <li>🌟 Agregar breadcrumbs</li>
+                            <li>🌟 Crear sitemap.xml</li>
+                            <li>🌟 Optimizar imágenes con srcset</li>
+                            <li>🌟 Implementar modo oscuro accesible</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box">
+                        <h3>🎓 Recursos Adicionales</h3>
+                        <p><strong>Para seguir aprendiendo:</strong></p>
+                        <ul>
+                            <li>📚 <strong>MDN Web Docs:</strong> Guías de accesibilidad y SEO</li>
+                            <li>📚 <strong>W3C WCAG:</strong> Especificaciones oficiales de accesibilidad</li>
+                            <li>📚 <strong>Google Search Central:</strong> Guías oficiales de SEO de Google</li>
+                            <li>📚 <strong>WebAIM:</strong> Recursos y artículos sobre accesibilidad</li>
+                            <li>🎥 <strong>A11ycasts (YouTube):</strong> Videos sobre accesibilidad web</li>
+                            <li>🛠️ <strong>Lighthouse CI:</strong> Automatizar auditorías en tu workflow</li>
+                        </ul>
+                    </div>
+
+                    <button class="complete-btn" onclick="completarModulo()">
+                        ✅ Completar Módulo 5
+                    </button>
+                </section>
+            </main>
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 5 sobre SEO y Accesibilidad.</p>
+                <p style="margin-top: 10px;">Ahora dominas los fundamentos de SEO y Principios de Accesibilidad.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod4.html' class="btn">🚁 Módulo 4: Contenido Multimedia</a>
+                    <a href='mod6.html' class="btn">Módulo 6: CSS y Maquetación Web 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 5 de 8 | Progreso: 62.5%
+                </p>
+            </div>            
+        </div>
+        <script src="js/mod5.js"></script>
+    </body>
+</html>
+            

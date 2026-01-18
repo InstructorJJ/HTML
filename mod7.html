@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 7 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">      
+        <title>Módulo 7: JavaScript - Fundamentos de Programación</title>
+        <link rel="stylesheet" href="css/mod7.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🚀 Módulo 7: JavaScript</h1>
+                <p>Fundamentos de Programación para la Web</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%">0%</div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(0)">📚 Introducción</button>
+                    <button class="tab" onclick="showTab(1)">🔤 Variables</button>
+                    <button class="tab" onclick="showTab(2)">🔢 Operadores</button>
+                    <button class="tab" onclick="showTab(3)">🔀 Condicionales</button>
+                    <button class="tab" onclick="showTab(4)">🔁 Bucles</button>
+                    <button class="tab" onclick="showTab(5)">⚡ Funciones</button>
+                    <button class="tab" onclick="showTab(6)">🎯 DOM</button>
+                    <button class="tab" onclick="showTab(7)">🏋️ Ejercicios</button>
+                </div>
+
+                <!-- TAB 0: Introducción -->
+                <div class="tab-content active" id="tab0">
+                    <div class="lesson">
+                        <h2>¿Qué es JavaScript?</h2>
+                        <p>JavaScript es el lenguaje de programación que da vida a las páginas web. Mientras HTML estructura el contenido y CSS lo estiliza, JavaScript añade interactividad y comportamiento dinámico.</p>
+                        
+                        <h3>¿Por qué aprender JavaScript?</h3>
+                        <ul>
+                            <li>✅ Lenguaje esencial para desarrollo web frontend</li>
+                            <li>✅ Permite crear experiencias interactivas</li>
+                            <li>✅ Manipular el contenido de la página dinámicamente</li>
+                            <li>✅ Validar formularios en tiempo real</li>
+                            <li>✅ Crear animaciones y efectos visuales</li>
+                            <li>✅ Comunicarse con servidores (AJAX)</li>
+                        </ul>
+
+                        <div class="tip">
+                            <strong>💡 Consejo:</strong> JavaScript se ejecuta en el navegador del usuario, lo que lo hace perfecto para crear interfaces interactivas sin necesidad de recargar la página.
+                        </div>
+
+                        <h3>¿Dónde se coloca JavaScript?</h3>
+                        
+                        <div class="code-block">
+    <span class="comment">// Opción 1: Inline (no recomendado)</span>
+    &lt;button onclick="alert('Hola')"&gt;Click&lt;/button&gt;
+
+    <span class="comment">// Opción 2: Script interno</span>
+    &lt;script&gt;
+        console.log('Hola desde JavaScript');
+    &lt;/script&gt;
+
+    <span class="comment">// Opción 3: Script externo (recomendado)</span>
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+                        </div>
+
+                        <div class="example">
+                            <h4>🎯 Tu primer programa JavaScript</h4>
+                            <button class="btn" onclick="primerPrograma()">Ejecutar mi primer programa</button>
+                            <div class="output-box" id="output1">Presiona el botón...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 1: Variables -->
+                <div class="tab-content" id="tab1">
+                    <div class="lesson">
+                        <h2>Variables y Tipos de Datos</h2>
+                        <p>Las variables son contenedores que almacenan información. En JavaScript, usamos let, const y var.</p>
+
+                        <h3>Declaración de Variables</h3>
+                        <div class="code-block">
+    <span class="comment">// let: para variables que cambian</span>
+    <span class="keyword">let</span> nombre = <span class="string">"Juan"</span>;
+    <span class="keyword">let</span> edad = <span class="number">25</span>;
+
+    <span class="comment">// const: para valores constantes</span>
+    <span class="keyword">const</span> PI = <span class="number">3.14159</span>;
+    <span class="keyword">const</span> COLOR_PRIMARIO = <span class="string">"#667eea"</span>;
+
+    <span class="comment">// var: forma antigua (evitar)</span>
+    <span class="keyword">var</span> ciudad = <span class="string">"Bogotá"</span>;
+                        </div>
+
+                        <div class="tip">
+                            <strong>💡 Buena práctica:</strong> Usa const por defecto. Solo usa let cuando sepas que el valor cambiará.
+                        </div>
+
+                        <h3>Tipos de Datos Primitivos</h3>
+                        <div class="grid-2">
+                            <div class="code-block">
+    <span class="comment">// String (texto)</span>
+    <span class="keyword">let</span> mensaje = <span class="string">"Hola Mundo"</span>;
+
+    <span class="comment">// Number (números)</span>
+    <span class="keyword">let</span> precio = <span class="number">99.99</span>;
+
+    <span class="comment">// Boolean (verdadero/falso)</span>
+    <span class="keyword">let</span> activo = <span class="keyword">true</span>;
+                            </div>
+                            <div class="code-block">
+    <span class="comment">// Undefined</span>
+    <span class="keyword">let</span> sinValor;
+
+    <span class="comment">// Null</span>
+    <span class="keyword">let</span> vacio = <span class="keyword">null</span>;
+
+    <span class="comment">// Symbol y BigInt</span>
+    <span class="keyword">const</span> id = Symbol();
+                            </div>
+                        </div>
+
+                        <div class="example">
+                            <h4>🧪 Experimento Interactivo: Variables</h4>
+                            <div class="interactive-demo">
+                                <input type="text" id="varNombre" placeholder="Tu nombre">
+                                <input type="number" id="varEdad" placeholder="Tu edad">
+                                <button class="btn" onclick="mostrarVariables()">Ver Variables</button>
+                                <div class="output-box" id="outputVars">Ingresa datos y presiona el botón</div>
+                            </div>
+                        </div>
+
+                        <h3>Template Literals (Plantillas de Texto)</h3>
+                        <div class="code-block">
+    <span class="keyword">const</span> nombre = <span class="string">"María"</span>;
+    <span class="keyword">const</span> edad = <span class="number">30</span>;
+
+    <span class="comment">// Forma antigua</span>
+    <span class="keyword">const</span> mensaje1 = <span class="string">"Hola "</span> + nombre + <span class="string">", tienes "</span> + edad + <span class="string">" años"</span>;
+
+    <span class="comment">// Template literals (mejor)</span>
+    <span class="keyword">const</span> mensaje2 = <span class="string">`Hola ${nombre}, tienes ${edad} años`</span>;
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Operadores -->
+                <div class="tab-content" id="tab2">
+                    <div class="lesson">
+                        <h2>Operadores en JavaScript</h2>
+                        
+                        <h3>Operadores Aritméticos</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> a = <span class="number">10</span>;
+    <span class="keyword">let</span> b = <span class="number">3</span>;
+
+    console.log(a + b);  <span class="comment">// Suma: 13</span>
+    console.log(a - b);  <span class="comment">// Resta: 7</span>
+    console.log(a * b);  <span class="comment">// Multiplicación: 30</span>
+    console.log(a / b);  <span class="comment">// División: 3.333...</span>
+    console.log(a % b);  <span class="comment">// Módulo (resto): 1</span>
+    console.log(a ** b); <span class="comment">// Potencia: 1000</span>
+                        </div>
+
+                        <div class="example">
+                            <h4>🧮 Calculadora Interactiva</h4>
+                            <div class="interactive-demo">
+                                <input type="number" id="num1" placeholder="Número 1" value="10">
+                                <select id="operador">
+                                    <option value="+">+</option>
+                                    <option value="-">-</option>
+                                    <option value="*">×</option>
+                                    <option value="/">÷</option>
+                                    <option value="%">%</option>
+                                </select>
+                                <input type="number" id="num2" placeholder="Número 2" value="5">
+                                <button class="btn" onclick="calcular()">Calcular</button>
+                                <div class="output-box" id="resultadoCalc">Resultado aquí...</div>
+                            </div>
+                        </div>
+
+                        <h3>Operadores de Comparación</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> x = <span class="number">5</span>;
+
+    x == <span class="number">5</span>    <span class="comment">// true (igualdad débil)</span>
+    x == <span class="string">"5"</span>  <span class="comment">// true (compara valor, no tipo)</span>
+    x === <span class="number">5</span>   <span class="comment">// true (igualdad estricta)</span>
+    x === <span class="string">"5"</span> <span class="comment">// false (compara valor Y tipo)</span>
+    x != <span class="number">3</span>    <span class="comment">// true (diferente)</span>
+    x !== <span class="string">"5"</span> <span class="comment">// true (diferente estricto)</span>
+    x &gt; <span class="number">3</span>     <span class="comment">// true (mayor que)</span>
+    x &gt;= <span class="number">5</span>    <span class="comment">// true (mayor o igual)</span>
+    x &lt; <span class="number">10</span>    <span class="comment">// true (menor que)</span>
+    x &lt;= <span class="number">5</span>    <span class="comment">// true (menor o igual)</span>
+                        </div>
+
+                        <div class="tip">
+                            <strong>⚠️ Importante:</strong> Siempre usa === y !== (comparación estricta) en lugar de == y != para evitar errores inesperados.
+                        </div>
+
+                        <h3>Operadores Lógicos</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> edad = <span class="number">18</span>;
+    <span class="keyword">let</span> tieneLicencia = <span class="keyword">true</span>;
+
+    <span class="comment">// AND (&amp;&amp;) - Todas las condiciones deben ser verdaderas</span>
+    <span class="keyword">if</span> (edad &gt;= <span class="number">18</span> &amp;&amp; tieneLicencia) {
+        console.log(<span class="string">"Puede conducir"</span>);
+    }
+
+    <span class="comment">// OR (||) - Al menos una condición debe ser verdadera</span>
+    <span class="keyword">if</span> (edad &lt; <span class="number">12</span> || edad &gt; <span class="number">65</span>) {
+        console.log(<span class="string">"Descuento especial"</span>);
+    }
+
+    <span class="comment">// NOT (!) - Invierte el valor booleano</span>
+    <span class="keyword">if</span> (!tieneLicencia) {
+        console.log(<span class="string">"No puede conducir"</span>);
+    }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Condicionales -->
+                <div class="tab-content" id="tab3">
+                    <div class="lesson">
+                        <h2>Estructuras Condicionales</h2>
+                        <p>Las condicionales permiten que el código tome decisiones basadas en condiciones.</p>
+
+                        <h3>If, Else If, Else</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> nota = <span class="number">85</span>;
+
+    <span class="keyword">if</span> (nota &gt;= <span class="number">90</span>) {
+        console.log(<span class="string">"Excelente"</span>);
+    } <span class="keyword">else if</span> (nota &gt;= <span class="number">80</span>) {
+        console.log(<span class="string">"Muy bien"</span>);
+    } <span class="keyword">else if</span> (nota &gt;= <span class="number">70</span>) {
+        console.log(<span class="string">"Bien"</span>);
+    } <span class="keyword">else if</span> (nota &gt;= <span class="number">60</span>) {
+        console.log(<span class="string">"Suficiente"</span>);
+    } <span class="keyword">else</span> {
+        console.log(<span class="string">"Necesitas estudiar más"</span>);
+    }
+                        </div>
+
+                        <div class="example">
+                            <h4>🎓 Calculador de Calificaciones</h4>
+                            <div class="interactive-demo">
+                                <input type="number" id="notaInput" placeholder="Ingresa nota (0-100)" min="0" max="100">
+                                <button class="btn" onclick="evaluarNota()">Evaluar</button>
+                                <div class="output-box" id="resultadoNota">Ingresa una nota...</div>
+                            </div>
+                        </div>
+
+                        <h3>Operador Ternario</h3>
+                        <div class="code-block">
+    <span class="comment">// Sintaxis: condición ? valorSiTrue : valorSiFalse</span>
+
+    <span class="keyword">let</span> edad = <span class="number">20</span>;
+    <span class="keyword">let</span> mensaje = edad &gt;= <span class="number">18</span> ? <span class="string">"Mayor de edad"</span> : <span class="string">"Menor de edad"</span>;
+
+    <span class="comment">// Equivalente a:</span>
+    <span class="keyword">let</span> mensaje2;
+    <span class="keyword">if</span> (edad &gt;= <span class="number">18</span>) {
+        mensaje2 = <span class="string">"Mayor de edad"</span>;
+    } <span class="keyword">else</span> {
+        mensaje2 = <span class="string">"Menor de edad"</span>;
+    }
+                        </div>
+
+                        <h3>Switch</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> dia = <span class="number">3</span>;
+    <span class="keyword">let</span> nombreDia;
+
+    <span class="keyword">switch</span> (dia) {
+        <span class="keyword">case</span> <span class="number">1</span>:
+            nombreDia = <span class="string">"Lunes"</span>;
+            <span class="keyword">break</span>;
+        <span class="keyword">case</span> <span class="number">2</span>:
+            nombreDia = <span class="string">"Martes"</span>;
+            <span class="keyword">break</span>;
+        <span class="keyword">case</span> <span class="number">3</span>:
+            nombreDia = <span class="string">"Miércoles"</span>;
+            <span class="keyword">break</span>;
+        <span class="keyword">case</span> <span class="number">4</span>:
+            nombreDia = <span class="string">"Jueves"</span>;
+            <span class="keyword">break</span>;
+        <span class="keyword">case</span> <span class="number">5</span>:
+            nombreDia = <span class="string">"Viernes"</span>;
+            <span class="keyword">break</span>;
+        <span class="keyword">default</span>:
+            nombreDia = <span class="string">"Fin de semana"</span>;
+    }
+                        </div>
+
+                        <div class="example">
+                            <h4>📅 Selector de Día</h4>
+                            <div class="interactive-demo">
+                                <select id="diaSelect">
+                                    <option value="1">1 - Lunes</option>
+                                    <option value="2">2 - Martes</option>
+                                    <option value="3">3 - Miércoles</option>
+                                    <option value="4">4 - Jueves</option>
+                                    <option value="5">5 - Viernes</option>
+                                    <option value="6">6 - Sábado</option>
+                                    <option value="7">7 - Domingo</option>
+                                </select>
+                                <button class="btn" onclick="mostrarDia()">Mostrar Día</button>
+                                <div class="output-box" id="resultadoDia">Selecciona un número...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Bucles -->
+                <div class="tab-content" id="tab4">
+                    <div class="lesson">
+                        <h2>Bucles (Loops)</h2>
+                        <p>Los bucles permiten ejecutar código repetidamente.</p>
+
+                        <h3>For Loop</h3>
+                        <div class="code-block">
+    <span class="comment">// Sintaxis: for (inicialización; condición; incremento)</span>
+
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i &lt;= <span class="number">5</span>; i++) {
+        console.log(<span class="string">`Iteración ${i}`</span>);
+    }
+
+    <span class="comment">// Resultado:</span>
+    <span class="comment">// Iteración 1</span>
+    <span class="comment">// Iteración 2</span>
+    <span class="comment">// Iteración 3</span>
+    <span class="comment">// Iteración 4</span>
+    <span class="comment">// Iteración 5</span>
+                        </div>
+
+                        <div class="example">
+                            <h4>🔢 Generador de Tablas de Multiplicar</h4>
+                            <div class="interactive-demo">
+                                <input type="number" id="tablaNum" placeholder="Número" value="5" min="1" max="20">
+                                <button class="btn" onclick="generarTabla()">Generar Tabla</button>
+                                <div class="output-box" id="resultadoTabla">Ingresa un número...</div>
+                            </div>
+                        </div>
+
+                        <h3>While Loop</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> contador = <span class="number">0</span>;
+
+    <span class="keyword">while</span> (contador &lt; <span class="number">5</span>) {
+        console.log(<span class="string">`Contador: ${contador}`</span>);
+        contador++;
+    }
+                        </div>
+
+                        <h3>Do-While Loop</h3>
+                        <div class="code-block">
+    <span class="keyword">let</span> numero = <span class="number">0</span>;
+
+    <span class="keyword">do</span> {
+        console.log(<span class="string">`Número: ${numero}`</span>);
+        numero++;
+    } <span class="keyword">while</span> (numero &lt; <span class="number">5</span>);
+                        </div>
+
+                        <h3>For...of (Arrays)</h3>
+                        <div class="code-block">
+    <span class="keyword">const</span> frutas = [<span class="string">"Manzana"</span>, <span class="string">"Banana"</span>, <span class="string">"Naranja"</span>];
+
+    <span class="keyword">for</span> (<span class="keyword">const</span> fruta <span class="keyword">of</span> frutas) {
+        console.log(fruta);
+    }
+                        </div>
+
+                        <div class="tip">
+                            <strong>💡 Diferencia:</strong> while verifica la condición antes de ejecutar, do-while ejecuta al menos una vez antes de verificar.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: Funciones -->
+                <div class="tab-content" id="tab5">
+                    <div class="lesson">
+                        <h2>Funciones en JavaScript</h2>
+                        <p>Las funciones son bloques de código reutilizables que realizan tareas específicas.</p>
+
+                        <h3>Declaración de Funciones</h3>
+                        <div class="code-block">
+    <span class="comment">// Función básica</span>
+    <span class="keyword">function</span> <span class="function">saludar</span>() {
+        console.log(<span class="string">"¡Hola!"</span>);
+    }
+
+    <span class="function">saludar</span>(); <span class="comment">// Llamada a la función</span>
+
+    <span class="comment">// Función con parámetros</span>
+    <span class="keyword">function</span> <span class="function">saludarPersona</span>(nombre) {
+        console.log(<span class="string">`¡Hola ${nombre}!`</span>);
+    }
+
+    <span class="function">saludarPersona</span>(<span class="string">"Ana"</span>);
+
+    <span class="comment">// Función con retorno</span>
+    <span class="keyword">function</span> <span class="function">sumar</span>(a, b) {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="keyword">let</span> resultado = <span class="function">sumar</span>(<span class="number">5</span>, <span class="number">3</span>); <span class="comment">// 8</span>
+                        </div>
+
+                        <div class="example">
+                            <h4>🔄 Conversor de Temperatura</h4>
+                            <div class="interactive-demo">
+                                <input type="number" id="tempInput" placeholder="Temperatura" value="25">
+                                <select id="conversionType">
+                                    <option value="cToF">Celsius a Fahrenheit</option>
+                                    <option value="fToC">Fahrenheit a Celsius</option>
+                                </select>
+                                <button class="btn" onclick="convertirTemp()">Convertir</button>
+                                <div class="output-box" id="resultadoTemp">Resultado aquí...</div>
+                            </div>
+                        </div>
+
+                        <h3>Arrow Functions (Funciones Flecha)</h3>
+                        <div class="code-block">
+    <span class="comment">// Sintaxis tradicional</span>
+    <span class="keyword">const</span> <span class="function">sumar</span> = <span class="keyword">function</span>(a, b) {
+        <span class="keyword">return</span> a + b;
+    };
+
+    <span class="comment">// Arrow function</span>
+    <span class="keyword">const</span> <span class="function">sumar</span> = (a, b) =&gt; {
+        <span class="keyword">return</span> a + b;
+    };
+
+    <span class="comment">// Arrow function simplificada (retorno implícito)</span>
+    <span class="keyword">const</span> <span class="function">sumar</span> = (a, b) =&gt; a + b;
+
+    <span class="comment">// Con un solo parámetro</span>
+    <span class="keyword">const</span> <span class="function">cuadrado</span> = x =&gt; x * x;
+                        </div>
+
+                        <h3>Funciones con Parámetros por Defecto</h3>
+                        <div class="code-block">
+    <span class="keyword">function</span> <span class="function">saludar</span>(nombre = <span class="string">"Usuario"</span>, edad = <span class="number">18</span>) {
+        console.log(<span class="string">`Hola ${nombre}, tienes ${edad} años`</span>);
+    }
+
+    <span class="function">saludar</span>(); <span class="comment">// Hola Usuario, tienes 18 años</span>
+    <span class="function">saludar</span>(<span class="string">"Juan"</span>); <span class="comment">// Hola Juan, tienes 18 años</span>
+    <span class="function">saludar</span>(<span class="string">"María"</span>, <span class="number">25</span>); <span class="comment">// Hola María, tienes 25 años</span>
+                        </div>
+
+                        <div class="tip">
+                            <strong>💡 Consejo:</strong> Las arrow functions son más concisas y modernas. Son ideales para callbacks y funciones cortas.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: DOM -->
+                <div class="tab-content" id="tab6">
+                    <div class="lesson">
+                        <h2>Manipulación del DOM</h2>
+                        <p>El DOM (Document Object Model) es la representación de la estructura HTML que JavaScript puede manipular.</p>
+
+                        <h3>Seleccionar Elementos</h3>
+                        <div class="code-block">
+    <span class="comment">// Por ID</span>
+    <span class="keyword">const</span> elemento = document.getElementById(<span class="string">"miElemento"</span>);
+
+    <span class="comment">// Por clase</span>
+    <span class="keyword">const</span> elementos = document.getElementsByClassName(<span class="string">"miClase"</span>);
+
+    <span class="comment">// Por selector CSS (recomendado)</span>
+    <span class="keyword">const</span> elemento = document.querySelector(<span class="string">".miClase"</span>);
+    <span class="keyword">const</span> elementos = document.querySelectorAll(<span class="string">".miClase"</span>);
+                        </div>
+
+                        <h3>Modificar Contenido</h3>
+                        <div class="code-block">
+    <span class="comment">// Cambiar texto</span>
+    elemento.textContent = <span class="string">"Nuevo texto"</span>;
+
+    <span class="comment">// Cambiar HTML</span>
+    elemento.innerHTML = <span class="string">"&lt;strong&gt;Texto en negrita&lt;/strong&gt;"</span>;
+
+    <span class="comment">// Cambiar atributos</span>
+    elemento.setAttribute(<span class="string">"class"</span>, <span class="string">"nueva-clase"</span>);
+                        </div>
+
+                        <div class="example">
+                            <h4>🎨 Cambiar Colores Dinámicamente</h4>
+                            <div class="interactive-demo">
+                                <div id="colorBox"></div>
+                                <button class="btn" onclick="cambiarColor('red')">Rojo</button>
+                                <button class="btn" onclick="cambiarColor('blue')">Azul</button>
+                                <button class="btn" onclick="cambiarColor('green')">Verde</button>
+                                <button class="btn" onclick="cambiarColor('#667eea')">Original</button>
+                            </div>
+                        </div>
+
+                        <h3>Eventos</h3>
+                        <div class="code-block">
+    <span class="comment">// Click event</span>
+    elemento.addEventListener(<span class="string">"click"</span>, <span class="keyword">function</span>() {
+        console.log(<span class="string">"Elemento clickeado"</span>);
+    });
+
+    <span class="comment">// Con arrow function</span>
+    elemento.addEventListener(<span class="string">"click"</span>, () =&gt; {
+        console.log(<span class="string">"Elemento clickeado"</span>);
+    });
+
+    <span class="comment">// Otros eventos comunes</span>
+    elemento.addEventListener(<span class="string">"mouseover"</span>, () =&gt; {});
+    elemento.addEventListener(<span class="string">"mouseout"</span>, () =&gt; {});
+    elemento.addEventListener(<span class="string">"input"</span>, () =&gt; {});
+                        </div>
+
+                        <div class="example">
+                            <h4>⌨️ Contador de Clicks</h4>
+                            <div class="interactive-demo">
+                                <button class="btn" id="btnContador" onclick="incrementarContador()">Clicks: <span id="contadorSpan">0</span></button>
+                                <button class="btn" onclick="resetearContador()">Resetear</button>
+                            </div>
+                        </div>
+
+                        <h3>Modificar Estilos CSS</h3>
+                        <div class="code-block">
+    <span class="comment">// Cambiar estilos individuales</span>
+    elemento.style.color = <span class="string">"red"</span>;
+    elemento.style.backgroundColor = <span class="string">"#f0f0f0"</span>;
+    elemento.style.fontSize = <span class="string">"20px"</span>;
+
+    <span class="comment">// Añadir/quitar clases</span>
+    elemento.classList.add(<span class="string">"activo"</span>);
+    elemento.classList.remove(<span class="string">"inactivo"</span>);
+    elemento.classList.toggle(<span class="string">"visible"</span>);
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: Ejercicios -->
+                <div class="tab-content" id="tab7">
+                    <div class="lesson">
+                        <h2>🏋️ Ejercicios Prácticos</h2>
+                        <p>Pon en práctica todo lo aprendido con estos ejercicios interactivos.</p>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 1: Validador de Edad</h3>
+                            <p>Crea un validador que determine si una persona puede votar (mayor de 18 años).</p>
+                            <div class="interactive-demo">
+                                <input type="number" id="edadVotar" placeholder="Ingresa tu edad" min="0" max="120">
+                                <button class="btn" onclick="validarEdad()">Validar</button>
+                                <div id="resultadoEdad" class="result" style="display:none;"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 2: Calculadora de Promedio</h3>
+                            <p>Calcula el promedio de 3 calificaciones y determina si el estudiante aprobó (promedio >= 60).</p>
+                            <div class="interactive-demo">
+                                <input type="number" id="nota1" placeholder="Nota 1" min="0" max="100">
+                                <input type="number" id="nota2" placeholder="Nota 2" min="0" max="100">
+                                <input type="number" id="nota3" placeholder="Nota 3" min="0" max="100">
+                                <button class="btn" onclick="calcularPromedio()">Calcular Promedio</button>
+                                <div id="resultadoPromedio" class="result" style="display:none;"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 3: Contador de Palabras</h3>
+                            <p>Crea un contador que muestre cuántas palabras hay en el texto ingresado.</p>
+                            <div class="interactive-demo">
+                                <textarea id="textoInput" placeholder="Escribe tu texto aquí..." style="width: 100%; min-height: 100px; padding: 10px; border: 2px solid #667eea; border-radius: 5px; font-family: inherit;"></textarea>
+                                <button class="btn" onclick="contarPalabras()">Contar Palabras</button>
+                                <div id="resultadoPalabras" class="result" style="display:none;"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 4: Lista de Tareas</h3>
+                            <p>Crea una lista de tareas interactiva donde puedas agregar y eliminar tareas.</p>
+                            <div class="interactive-demo">
+                                <input type="text" id="tareaInput" placeholder="Nueva tarea..." style="width: 70%;">
+                                <button class="btn" onclick="agregarTarea()">Agregar</button>
+                                <div id="listaTareas" style="margin-top: 15px;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 30px; padding: 20px; background: #d4edda; border-radius: 10px; text-align: center;">
+                            <h3 style="color: #155724; margin-bottom: 10px;">🎉 ¡Felicitaciones!</h3>
+                            <p style="color: #155724;">Has completado el Módulo 7 de JavaScript. Ya conoces los fundamentos de programación para crear páginas web interactivas.</p>
+                            <div style="margin-top: 15px;">
+                                <span class="completion-badge">✓ Variables y Tipos</span>
+                                <span class="completion-badge">✓ Operadores</span>
+                                <span class="completion-badge">✓ Condicionales</span>
+                                <span class="completion-badge">✓ Bucles</span>
+                                <span class="completion-badge">✓ Funciones</span>
+                                <span class="completion-badge">✓ DOM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 7 sobre JavaScript.</p>
+                <p style="margin-top: 10px;">Ahora dominas los Fundamentos de Programación en JS.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod6.html' class="btn">🚁 Módulo 6: CSS - Maquetación Web</a>
+                    <a href='mod8.html' class="btn">Módulo 8: Proyecto Final 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 7 de 8 | Progreso: 87.5%
+                </p>
+            </div>
+        </div>
+        <script src="js/mod7.js"></script>
+    </body>
+</html>

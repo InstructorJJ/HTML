@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 8 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">    
+        <title>Módulo 8: Proyecto Final Integrador</title>
+        <link rel="stylesheet" href="css/mod8.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div class="trophy">🏆</div>
+                <h1>Módulo 8: Proyecto Final</h1>
+                <p>Portfolio Web Profesional - Integración de HTML, CSS y JavaScript</p>
+            </div>
+
+            <div class="content">
+                <div class="intro-section">
+                    <h2>¡Felicitaciones! Has llegado al proyecto final</h2>
+                    <p>Es hora de integrar todo lo aprendido en los 7 módulos anteriores para crear tu propio portfolio web profesional.</p>
+                    <p>Este proyecto combina HTML semántico, CSS moderno con diseño responsive, y JavaScript interactivo.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">📱</div>
+                        <h3>Responsive</h3>
+                        <p>Se adapta a móviles, tablets y escritorio</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🎨</div>
+                        <h3>Diseño Moderno</h3>
+                        <p>Gradientes, animaciones y efectos visuales</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h3>Interactivo</h3>
+                        <p>JavaScript para navegación y formularios</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">♿</div>
+                        <h3>Accesible</h3>
+                        <p>Cumple con estándares de accesibilidad</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔍</div>
+                        <h3>SEO Optimizado</h3>
+                        <p>Metaetiquetas y estructura semántica</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h3>Secciones Completas</h3>
+                        <p>Sobre mí, habilidades, proyectos y contacto</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>🎯 Objetivos del Proyecto</h2>
+                    <div class="checklist" id="objectivesList">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Crear estructura HTML semántica con header, nav, main, sections y footer</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Aplicar CSS moderno con Flexbox y Grid para layouts responsive</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Implementar navegación suave con JavaScript</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Crear formulario de contacto con validación</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Añadir animaciones y efectos hover</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Optimizar para SEO y accesibilidad</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Hacer el sitio completamente responsive</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Implementar barras de progreso de habilidades</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h2>Tu Progreso en el Proyecto</h2>
+                    <div class="progress-ring">
+                        <svg width="200" height="200">
+                            <circle class="bg" cx="100" cy="100" r="85"></circle>
+                            <circle class="progress" cx="100" cy="100" r="85" 
+                                    stroke-dasharray="534" 
+                                    stroke-dashoffset="534" 
+                                    id="progressCircle"></circle>
+                        </svg>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                    <p style="font-size: 1.2em;">Completa los objetivos para avanzar</p>
+                </div>
+
+                <div class="project-section">
+                    <h2>📂 Estructura del Proyecto</h2>
+                    
+                    <div class="project-tabs">
+                        <button class="project-tab active" onclick="showProjectTab(0)">HTML</button>
+                        <button class="project-tab" onclick="showProjectTab(1)">CSS</button>
+                        <button class="project-tab" onclick="showProjectTab(2)">JavaScript</button>
+                        <button class="project-tab" onclick="showProjectTab(3)">Vista Previa</button>
+                    </div>
+
+                    <div class="project-content active" id="projectTab0">
+                        <h3>Estructura HTML del Portfolio</h3>
+                        <div class="code-preview">
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang="es"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;meta name="description" content="Portfolio de [Tu Nombre] - Desarrollador Web"&gt;
+        &lt;meta name="keywords" content="desarrollador, web, HTML, CSS, JavaScript"&gt;
+        &lt;title&gt;Mi Portfolio - Desarrollador Web&lt;/title&gt;
+        &lt;link rel="stylesheet" href="styles.css"&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;!-- Navegación --&gt;
+        &lt;nav class="navbar"&gt;
+            &lt;div class="logo"&gt;Mi Portfolio&lt;/div&gt;
+            &lt;ul class="nav-links"&gt;
+                &lt;li&gt;&lt;a href="#inicio"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#sobre-mi"&gt;Sobre Mí&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#habilidades"&gt;Habilidades&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#proyectos"&gt;Proyectos&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contacto"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+
+        &lt;!-- Sección Hero --&gt;
+        &lt;header id="inicio" class="hero"&gt;
+            &lt;h1&gt;Hola, soy [Tu Nombre]&lt;/h1&gt;
+            &lt;p&gt;Desarrollador Web Full Stack&lt;/p&gt;
+            &lt;button class="btn-cta"&gt;Ver Proyectos&lt;/button&gt;
+        &lt;/header&gt;
+
+        &lt;main&gt;
+            &lt;!-- Sección Sobre Mí --&gt;
+            &lt;section id="sobre-mi" class="section"&gt;
+                &lt;h2&gt;Sobre Mí&lt;/h2&gt;
+                &lt;p&gt;Apasionado por la tecnología y el desarrollo web...&lt;/p&gt;
+            &lt;/section&gt;
+
+            &lt;!-- Sección Habilidades --&gt;
+            &lt;section id="habilidades" class="section"&gt;
+                &lt;h2&gt;Habilidades&lt;/h2&gt;
+                &lt;div class="skills-container"&gt;
+                    &lt;!-- Habilidades aquí --&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;!-- Sección Proyectos --&gt;
+            &lt;section id="proyectos" class="section"&gt;
+                &lt;h2&gt;Mis Proyectos&lt;/h2&gt;
+                &lt;div class="projects-grid"&gt;
+                    &lt;!-- Proyectos aquí --&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;!-- Sección Contacto --&gt;
+            &lt;section id="contacto" class="section"&gt;
+                &lt;h2&gt;Contacto&lt;/h2&gt;
+                &lt;form id="contactForm"&gt;
+                    &lt;input type="text" name="nombre" placeholder="Nombre" required&gt;
+                    &lt;input type="email" name="email" placeholder="Email" required&gt;
+                    &lt;textarea name="mensaje" placeholder="Mensaje" required&gt;&lt;/textarea&gt;
+                    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/section&gt;
+        &lt;/main&gt;
+
+        &lt;footer&gt;
+            &lt;p&gt;&copy; 2026 [Tu Nombre]. Todos los derechos reservados.&lt;/p&gt;
+        &lt;/footer&gt;
+
+        &lt;script src="script.js"&gt;&lt;/script&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+                        </div>
+
+                        <div class="tips">
+                            <h4>💡 Tips para HTML:</h4>
+                            <ul>
+                                <li>Usa etiquetas semánticas: header, nav, main, section, article, footer</li>
+                                <li>Incluye metaetiquetas para SEO</li>
+                                <li>Usa atributos alt en imágenes</li>
+                                <li>Mantén una jerarquía lógica de encabezados (h1-h6)</li>
+                                <li>Añade atributos ARIA para accesibilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-content" id="projectTab1">
+                        <h3>Estilos CSS del Portfolio</h3>
+                        <div class="code-preview">
+    /* Reset y Variables */
+    :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --text-color: #333;
+        --bg-color: #f8f9fa;
+        --white: #ffffff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+    /* Navegación */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Secciones */
+    .section {
+        padding: 5rem 10%;
+        min-height: 100vh;
+    }
+
+    /* Grid de Proyectos */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-links {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+    }
+                        </div>
+
+                        <div class="tips">
+                            <h4>💡 Tips para CSS:</h4>
+                            <ul>
+                                <li>Usa variables CSS para mantener consistencia</li>
+                                <li>Implementa Flexbox y Grid para layouts modernos</li>
+                                <li>Añade transiciones para mejor UX</li>
+                                <li>Diseña mobile-first con media queries</li>
+                                <li>Usa gradientes y sombras para profundidad</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-content" id="projectTab2">
+                        <h3>JavaScript Interactivo del Portfolio</h3>
+                        <div class="code-preview">
+    // Navegación suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+    });
+
+    // Animación de barras de habilidades
+    const animateSkills = () => {
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        skillBars.forEach(bar => {
+            const percentage = bar.getAttribute('data-percentage');
+            bar.style.width = percentage + '%';
+        });
+    };
+
+    // Observer para animar cuando está visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateSkills();
+            }
+        });
+    });
+
+    const skillsSection = document.querySelector('#habilidades');
+    if (skillsSection) {
+        observer.observe(skillsSection);
+    }
+
+    // Validación de formulario
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = this.nombre.value.trim();
+        const email = this.email.value.trim();
+        const mensaje = this.mensaje.value.trim();
+        
+        // Validación
+        if (nombre === '' || email === '' || mensaje === '') {
+            alert('Por favor completa todos los campos');
+            return;
+        }
+        
+        if (!validarEmail(email)) {
+            alert('Por favor ingresa un email válido');
+            return;
+        }
+        
+        // Simulación de envío
+        alert('¡Mensaje enviado exitosamente!');
+        this.reset();
+    });
+
+    function validarEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Navbar cambia al hacer scroll
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        } else {
+            navbar.style.background = 'white';
+        }
+    });
+                        </div>
+
+                        <div class="tips">
+                            <h4>💡 Tips para JavaScript:</h4>
+                            <ul>
+                                <li>Usa event listeners para interactividad</li>
+                                <li>Implementa validación de formularios</li>
+                                <li>Añade navegación suave entre secciones</li>
+                                <li>Usa Intersection Observer para animaciones</li>
+                                <li>Maneja errores apropiadamente</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-content" id="projectTab3">
+                        <h3>Vista Previa del Portfolio</h3>
+                        <p style="text-align: center; margin: 20px 0; font-size: 1.1em;">Aquí puedes ver cómo se verá tu portfolio completo:</p>
+                        
+                        <div class="demo-frame" id="portfolioPreview">
+                            <!-- Portfolio Header -->
+                            <div class="portfolio-header">
+                                <h1>Juan Pérez</h1>
+                                <p>Desarrollador Web Full Stack</p>
+                            </div>
+
+                            <!-- Navigation -->
+                            <div class="portfolio-nav">
+                                <a href="#" onclick="showPortfolioSection('inicio'); return false;">Inicio</a>
+                                <a href="#" onclick="showPortfolioSection('sobre'); return false;">Sobre Mí</a>
+                                <a href="#" onclick="showPortfolioSection('skills'); return false;">Habilidades</a>
+                                <a href="#" onclick="showPortfolioSection('projects'); return false;">Proyectos</a>
+                                <a href="#" onclick="showPortfolioSection('contact'); return false;">Contacto</a>
+                            </div>
+
+                            <!-- Inicio Section -->
+                            <div class="portfolio-section" id="section-inicio">
+                                <h2>¡Bienvenido a mi Portfolio!</h2>
+                                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                                    Soy un desarrollador web apasionado por crear experiencias digitales increíbles.
+                                    Me especializo en HTML, CSS y JavaScript.
+                                </p>
+                            </div>
+
+                            <!-- Sobre Mí Section -->
+                            <div class="portfolio-section" id="section-sobre" style="display:none;">
+                                <h2>Sobre Mí</h2>
+                                <div class="about-content">
+                                    <div class="profile-img">👨‍💻</div>
+                                    <div>
+                                        <h3>Hola, soy Juan Pérez</h3>
+                                        <p style="line-height: 1.8; margin-top: 15px;">
+                                            Desarrollador web con pasión por crear soluciones innovadoras. 
+                                            He completado cursos intensivos de HTML, CSS y JavaScript, 
+                                            y estoy constantemente aprendiendo nuevas tecnologías.
+                                        </p>
+                                        <p style="line-height: 1.8; margin-top: 15px;">
+                                            Me encanta trabajar en proyectos que desafíen mis habilidades 
+                                            y me permitan crecer como profesional.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Habilidades Section -->
+                            <div class="portfolio-section" id="section-skills" style="display:none;">
+                                <h2>Mis Habilidades</h2>
+                                <div class="skills-grid">
+                                    <div class="skill-card">
+                                        <h4>HTML5</h4>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 90%"></div>
+                                        </div>
+                                        <p style="margin-top: 10px;">90%</p>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h4>CSS3</h4>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 85%"></div>
+                                        </div>
+                                        <p style="margin-top: 10px;">85%</p>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h4>JavaScript</h4>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 80%"></div>
+                                        </div>
+                                        <p style="margin-top: 10px;">80%</p>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h4>Responsive Design</h4>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 85%"></div>
+                                        </div>
+                                        <p style="margin-top: 10px;">85%</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Proyectos Section -->
+                            <div class="portfolio-section" id="section-projects" style="display:none;">
+                                <h2>Mis Proyectos</h2>
+                                <div class="projects-grid">
+                                    <div class="project-card">
+                                        <div class="project-img">🌐</div>
+                                        <div class="project-info">
+                                            <h3>Website Corporativo</h3>
+                                            <p>Sitio web responsive para empresa local</p>
+                                            <div class="project-tags">
+                                                <span class="tag">HTML</span>
+                                                <span class="tag">CSS</span>
+                                                <span class="tag">JavaScript</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="project-card">
+                                        <div class="project-img">📱</div>
+                                        <div class="project-info">
+                                            <h3>App de Tareas</h3>
+                                            <p>Aplicación para gestión de tareas diarias</p>
+                                            <div class="project-tags">
+                                                <span class="tag">JavaScript</span>
+                                                <span class="tag">CSS Grid</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="project-card">
+                                        <div class="project-img">🎨</div>
+                                        <div class="project-info">
+                                            <h3>Portfolio Personal</h3>
+                                            <p>Mi portfolio web profesional</p>
+                                            <div class="project-tags">
+                                                <span class="tag">HTML5</span>
+                                                <span class="tag">CSS3</span>
+                                                <span class="tag">JS</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contacto Section -->
+                            <div class="portfolio-section" id="section-contact" style="display:none;">
+                                <h2>Contacto</h2>
+                                <div class="contact-form">
+                                    <form onsubmit="handleDemoSubmit(event)">
+                                        <div class="form-group">
+                                            <label>Nombre:</label>
+                                            <input type="text" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email:</label>
+                                            <input type="email" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Mensaje:</label>
+                                            <textarea required></textarea>
+                                        </div>
+                                        <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="footer" style="margin-top: 40px;">
+                                <p>&copy; 2026 Juan Pérez. Todos los derechos reservados.</p>
+                                <div class="social-links">
+                                    <div class="social-link">📧</div>
+                                    <div class="social-link">💼</div>
+                                    <div class="social-link">🐱</div>
+                                    <div class="social-link">🐦</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn" onclick="alert('¡Comienza a construir tu propio portfolio siguiendo esta estructura!')">
+                                💾 Descargar Código Base
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>📚 Recursos Adicionales</h2>
+                    <div class="resources">
+                        <div class="resource-card">
+                            <h4>🎨 Paletas de Colores</h4>
+                            <p>Coolors.co - Genera paletas de colores armoniosas</p>
+                            <p>Adobe Color - Herramienta profesional de colores</p>
+                        </div>
+                        <div class="resource-card">
+                            <h4>📸 Imágenes Gratis</h4>
+                            <p>Unsplash - Fotografías de alta calidad</p>
+                            <p>Pexels - Imágenes y videos gratuitos</p>
+                        </div>
+                        <div class="resource-card">
+                            <h4>🔤 Tipografías</h4>
+                            <p>Google Fonts - Fuentes web gratuitas</p>
+                            <p>Font Pair - Combinaciones de fuentes</p>
+                        </div>
+                        <div class="resource-card">
+                            <h4>💻 Editores de Código</h4>
+                            <p>VS Code - Editor recomendado</p>
+                            <p>CodePen - Para experimentar rápido</p>
+                        </div>
+                        <div class="resource-card">
+                            <h4>🌐 Hosting Gratuito</h4>
+                            <p>GitHub Pages - Hosting estático gratis</p>
+                            <p>Netlify - Deploy automático</p>
+                        </div>
+                        <div class="resource-card">
+                            <h4>📱 Testing Responsive</h4>
+                            <p>Chrome DevTools - Herramientas del navegador</p>
+                            <p>Responsively - Prueba múltiples dispositivos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-card">
+                    <h2>🎉 ¡Felicitaciones por Completar el Curso!</h2>
+                    <p>Has dominado los fundamentos del desarrollo web moderno.</p>
+                    <p>Ahora tienes las habilidades para crear sitios web profesionales desde cero.</p>
+                    
+                    <div style="margin: 30px 0;">
+                        <div class="badge">HTML5 Experto</div>
+                        <div class="badge">CSS3 Maestro</div>
+                        <div class="badge">JavaScript Practicante</div>
+                        <div class="badge">Diseño Responsive</div>
+                        <div class="badge">SEO & Accesibilidad</div>
+                    </div>
+
+                    <h3 style="margin: 30px 0 20px 0;">🚀 Próximos Pasos:</h3>
+                    <p>✅ Completa tu portfolio personal</p>
+                    <p>✅ Publica tu sitio en GitHub Pages</p>
+                    <p>✅ Comparte tu trabajo en redes sociales</p>
+                    <p>✅ Continúa aprendiendo frameworks modernos (React, Vue, etc.)</p>
+                    <p>✅ Practica construyendo más proyectos</p>
+
+                    <button class="btn" style="margin-top: 30px; font-size: 1.2em;" onclick="celebrar()">
+                        🎊 ¡Celebrar mi logro!
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #000;">Has completado el Proyecto Final.</p>
+                <p style="margin-top: 10px; font-size: 0.9em; color: #000;"">Ahora dominas los Fundamentos del Desarrollo Web Moderno.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod7.html' class="btn">🚁 Módulo 7: JavaScript</a>
+                    <button class="btn" onclick="alert('¡Felicitaciones! Has completado todos los módulos del curso. 🎉')">🏆 Finalizar Curso</button>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 8 de 8 | Progreso: 100%
+                </p>
+            </div>            
+        </div>
+        <script src="js/mod8.js"></script>
+    </body>
+</html>

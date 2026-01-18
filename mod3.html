@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Modulo 3 del curso de HTML, CSS y JS">
+        <meta name="keywords" content="html, css, javascript"> 
+        <meta name="author" content="JJ Lizcano">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">     
+        <title>Módulo 3: Formularios HTML</title>
+        <link rel="stylesheet" href="css/mod3.css">    
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>📝 Módulo 3: Formularios HTML</h1>
+                <p>Aprende a crear formularios interactivos y funcionales</p>
+                <div class="module-info">
+                    <div class="info-item">
+                        <span>📚</span>
+                        <span>Semana 3</span>
+                    </div>
+                    <div class="info-item">
+                        <span>⏱️</span>
+                        <span>6-8 horas</span>
+                    </div>
+                    <div class="info-item">
+                        <span>🎯</span>
+                        <span>4 Lecciones</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="content">
+                <div class="nav-tabs">
+                    <button class="tab-btn active" onclick="openTab('leccion1')">Lección 1</button>
+                    <button class="tab-btn" onclick="openTab('leccion2')">Lección 2</button>
+                    <button class="tab-btn" onclick="openTab('leccion3')">Lección 3</button>
+                    <button class="tab-btn" onclick="openTab('leccion4')">Lección 4</button>
+                    <button class="tab-btn" onclick="openTab('ejercicios')">💪 Ejercicios</button>
+                    <button class="tab-btn" onclick="openTab('quiz')">📊 Quiz</button>
+                </div>
+
+                <!-- LECCIÓN 1 -->
+                <div id="leccion1" class="tab-content active">
+                    <div class="section">
+                        <h2>Lección 1: Tipos de Inputs 🔤</h2>
+                        <p>Los formularios son elementos esenciales en HTML que permiten recopilar información del usuario. HTML5 ofrece múltiples tipos de inputs especializados.</p>
+
+                        <h3>Estructura básica de un formulario</h3>
+                        <div class="code-block"><code>&lt;form action="/procesar" method="POST"&gt;
+        &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+        &lt;input type="text" id="nombre" name="nombre"&gt;
+        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;/form&gt;</code></div>
+
+                        <h3>1. Input type="text"</h3>
+                        <p>Captura texto de una sola línea.</p>
+                        <div class="code-block"><code>&lt;input type="text" name="usuario" placeholder="Tu nombre"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Nombre:</label>
+                                    <input type="text" placeholder="Juan Pérez">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>2. Input type="email"</h3>
+                        <p>Valida automáticamente formato de correo electrónico.</p>
+                        <div class="code-block"><code>&lt;input type="email" name="email" placeholder="correo@ejemplo.com"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Email:</label>
+                                    <input type="email" placeholder="tu@email.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>3. Input type="password"</h3>
+                        <p>Oculta los caracteres ingresados.</p>
+                        <div class="code-block"><code>&lt;input type="password" name="pass"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Contraseña:</label>
+                                    <input type="password" placeholder="········">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>4. Input type="number"</h3>
+                        <p>Solo permite valores numéricos.</p>
+                        <div class="code-block"><code>&lt;input type="number" min="18" max="100" step="1"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Edad:</label>
+                                    <input type="number" min="18" max="100" value="25">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>5. Input type="tel"</h3>
+                        <p>Optimizado para teléfonos (muestra teclado numérico en móviles).</p>
+                        <div class="code-block"><code>&lt;input type="tel" pattern="[0-9]{10}"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Teléfono:</label>
+                                    <input type="tel" placeholder="3001234567">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>6. Input type="date"</h3>
+                        <p>Selector de fecha con calendario.</p>
+                        <div class="code-block"><code>&lt;input type="date" name="fecha"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Fecha:</label>
+                                    <input type="date">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>7. Input type="url"</h3>
+                        <p>Valida URLs automáticamente.</p>
+                        <div class="code-block"><code>&lt;input type="url" placeholder="https://ejemplo.com"&gt;</code></div>
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Sitio web:</label>
+                                    <input type="url" placeholder="https://tusitio.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip">
+                            <h4>💡 Tip Profesional</h4>
+                            <p>Usa el tipo de input más específico posible. En dispositivos móviles, el teclado se adapta automáticamente al tipo de input (numérico para number/tel, @ para email, etc.).</p>
+                        </div>
+
+                        <button class="btn" onclick="markComplete('leccion1')">✓ Completar Lección</button>
+                    </div>
+                </div>
+
+                <!-- LECCIÓN 2 -->
+                <div id="leccion2" class="tab-content">
+                    <div class="section">
+                        <h2>Lección 2: Checkbox y Radio Buttons ☑️</h2>
+                        
+                        <h3>Checkbox - Selección múltiple</h3>
+                        <p>Permiten seleccionar cero, una o varias opciones.</p>
+                        <div class="code-block"><code>&lt;input type="checkbox" id="html" name="lenguajes" value="html"&gt;
+    &lt;label for="html"&gt;HTML&lt;/label&gt;
+
+    &lt;input type="checkbox" id="css" name="lenguajes" value="css"&gt;
+    &lt;label for="css"&gt;CSS&lt;/label&gt;</code></div>
+
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <fieldset>
+                                    <legend>Lenguajes que conoces:</legend>
+                                    <div class="checkbox-group">
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="cb-html">
+                                            <label for="cb-html">HTML</label>
+                                        </div>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="cb-css">
+                                            <label for="cb-css">CSS</label>
+                                        </div>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="cb-js">
+                                            <label for="cb-js">JavaScript</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <h3>Radio Buttons - Selección única</h3>
+                        <p>Permiten seleccionar solo UNA opción. Deben compartir el mismo "name".</p>
+                        <div class="code-block"><code>&lt;input type="radio" id="pri" name="nivel" value="principiante"&gt;
+    &lt;label for="pri"&gt;Principiante&lt;/label&gt;
+
+    &lt;input type="radio" id="int" name="nivel" value="intermedio"&gt;
+    &lt;label for="int"&gt;Intermedio&lt;/label&gt;</code></div>
+
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <fieldset>
+                                    <legend>Nivel de experiencia:</legend>
+                                    <div class="radio-group">
+                                        <div class="radio-item">
+                                            <input type="radio" name="nivel" id="rd-pri">
+                                            <label for="rd-pri">Principiante</label>
+                                        </div>
+                                        <div class="radio-item">
+                                            <input type="radio" name="nivel" id="rd-int">
+                                            <label for="rd-int">Intermedio</label>
+                                        </div>
+                                        <div class="radio-item">
+                                            <input type="radio" name="nivel" id="rd-adv">
+                                            <label for="rd-adv">Avanzado</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                        <h3>Atributos especiales</h3>
+                        <table>
+                            <tr>
+                                <th>Atributo</th>
+                                <th>Descripción</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                            <tr>
+                                <td>checked</td>
+                                <td>Marca por defecto</td>
+                                <td>&lt;input type="checkbox" checked&gt;</td>
+                            </tr>
+                            <tr>
+                                <td>disabled</td>
+                                <td>Deshabilita el campo</td>
+                                <td>&lt;input type="radio" disabled&gt;</td>
+                            </tr>
+                            <tr>
+                                <td>required</td>
+                                <td>Campo obligatorio</td>
+                                <td>&lt;input type="checkbox" required&gt;</td>
+                            </tr>
+                        </table>
+
+                        <div class="tip">
+                            <h4>💡 ¿Cuándo usar cada uno?</h4>
+                            <p><strong>Checkbox:</strong> Intereses, preferencias, opciones múltiples</p>
+                            <p><strong>Radio:</strong> Género, método de pago, nivel, una sola elección</p>
+                        </div>
+
+                        <button class="btn" onclick="markComplete('leccion2')">✓ Completar Lección</button>
+                    </div>
+                </div>
+
+                <!-- LECCIÓN 3 -->
+                <div id="leccion3" class="tab-content">
+                    <div class="section">
+                        <h2>Lección 3: Select y Textarea 📋</h2>
+                        
+                        <h3>Select - Listas desplegables</h3>
+                        <p>Crea menús desplegables con opciones predefinidas.</p>
+                        <div class="code-block"><code>&lt;select name="pais"&gt;
+        &lt;option value=""&gt;-- Seleccione --&lt;/option&gt;
+        &lt;option value="co"&gt;Colombia&lt;/option&gt;
+        &lt;option value="mx"&gt;México&lt;/option&gt;
+    &lt;/select&gt;</code></div>
+
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>País:</label>
+                                    <select>
+                                        <option value="">-- Seleccione --</option>
+                                        <option value="co">Colombia</option>
+                                        <option value="mx">México</option>
+                                        <option value="ar">Argentina</option>
+                                        <option value="es">España</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Select con grupos (optgroup)</h3>
+                        <div class="code-block"><code>&lt;select name="ciudad"&gt;
+        &lt;optgroup label="Colombia"&gt;
+            &lt;option&gt;Bogotá&lt;/option&gt;
+            &lt;option&gt;Medellín&lt;/option&gt;
+        &lt;/optgroup&gt;
+        &lt;optgroup label="México"&gt;
+            &lt;option&gt;CDMX&lt;/option&gt;
+        &lt;/optgroup&gt;
+    &lt;/select&gt;</code></div>
+
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Ciudad:</label>
+                                    <select>
+                                        <option value="">-- Seleccione --</option>
+                                        <optgroup label="Colombia">
+                                            <option>Bogotá</option>
+                                            <option>Medellín</option>
+                                            <option>Cali</option>
+                                        </optgroup>
+                                        <optgroup label="México">
+                                            <option>Ciudad de México</option>
+                                            <option>Guadalajara</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Textarea - Texto multilínea</h3>
+                        <p>Permite ingresar texto largo con múltiples líneas.</p>
+                        <div class="code-block"><code>&lt;textarea name="mensaje" rows="5" cols="40"&gt;&lt;/textarea&gt;</code></div>
+
+                        <div class="example-demo">
+                            <h4>Demo:</h4>
+                            <div class="form-demo">
+                                <div class="form-group">
+                                    <label>Mensaje:</label>
+                                    <textarea rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Atributos de Textarea</h3>
+                        <table>
+                            <tr>
+                                <th>Atributo</th>
+                                <th>Descripción</th>
+                            </tr>
+                            <tr>
+                                <td>rows</td>
+                                <td>Número de líneas visibles</td>
+                            </tr>
+                            <tr>
+                                <td>cols</td>
+                                <td>Ancho en caracteres</td>
+                            </tr>
+                            <tr>
+                                <td>maxlength</td>
+                                <td>Número máximo de caracteres</td>
+                            </tr>
+                            <tr>
+                                <td>placeholder</td>
+                                <td>Texto de ayuda</td>
+                            </tr>
+                        </table>
+
+                        <div class="tip">
+                            <h4>💡 Buenas prácticas</h4>
+                            <p><strong>Select:</strong> Usa cuando hay más de 5 opciones. Para menos opciones, usa radio buttons.</p>
+                            <p><strong>Textarea:</strong> Ideal para comentarios, descripciones, mensajes largos.</p>
+                        </div>
+
+                        <button class="btn" onclick="markComplete('leccion3')">✓ Completar Lección</button>
+                    </div>
+                </div>
+
+                <!-- LECCIÓN 4 -->
+                <div id="leccion4" class="tab-content">
+                    <div class="section">
+                        <h2>Lección 4: Validaciones HTML5 ✅</h2>
+                        <p>HTML5 incluye validación nativa sin necesidad de JavaScript.</p>
+
+                        <h3>Atributo required</h3>
+                        <p>Hace que un campo sea obligatorio.</p>
+                        <div class="code-block"><code>&lt;input type="text" name="nombre" required&gt;</code></div>
+
+                        <h3>Atributo pattern</h3>
+                        <p>Valida con expresiones regulares.</p>
+                        <div class="code-block"><code>&lt;!-- Solo letras --&gt;
+    &lt;input type="text" pattern="[A-Za-z]+" title="Solo letras"&gt;
+
+    &lt;!-- Teléfono 10 dígitos --&gt;
+    &lt;input type="tel" pattern="[0-9]{10}" title="10 dígitos"&gt;
+
+    &lt;!-- Código postal --&gt;
+    &lt;input type="text" pattern="[0-9]{5}" title="5 dígitos"&gt;</code></div>
+
+                        <h3>Atributos min y max</h3>
+                        <p>Limitan valores numéricos y fechas.</p>
+                        <div class="code-block"><code>&lt;input type="number" min="1" max="100"&gt;
+    &lt;input type="date" min="2024-01-01" max="2024-12-31"&gt;</code></div>
+
+                        <h3>Atributo minlength y maxlength</h3>
+                        <p>Controlan la longitud del texto.</p>
+                        <div class="code-block"><code>&lt;input type="text" minlength="3" maxlength="20"&gt;
+    &lt;textarea minlength="10" maxlength="500"&gt;&lt;/textarea&gt;</code></div>
+
+                        <h3>Ejemplo completo con validaciones</h3>
+                        <div class="example-demo">
+                            <h4>Formulario con validación:</h4>
+                            <div class="form-demo">
+                                <form id="formValidacion" onsubmit="return validateForm(event)">
+                                    <div class="form-group">
+                                        <label>Nombre (obligatorio):</label>
+                                        <input type="text" required minlength="3" placeholder="Mínimo 3 caracteres">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email (obligatorio):</label>
+                                        <input type="email" required placeholder="correo@ejemplo.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Edad (18-100):</label>
+                                        <input type="number" min="18" max="100" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Teléfono (10 dígitos):</label>
+                                        <input type="tel" pattern="[0-9]{10}" title="Debe ser 10 dígitos" placeholder="3001234567">
+                                    </div>
+                                    <button type="submit" class="btn">Validar Formulario</button>
+                                </form>
+                                <div id="validacionMsg" class="alert"></div>
+                            </div>
+                        </div>
+
+                        <h3>Validaciones personalizadas</h3>
+                        <div class="code-block"><code>&lt;!-- Confirmar contraseña --&gt;
+    &lt;input type="password" id="pass1" required&gt;
+    &lt;input type="password" id="pass2" required 
+        oninput="this.setCustomValidity(
+            this.value !== document.getElementById('pass1').value ? 
+            'Las contraseñas no coinciden' : ''
+        )"&gt;</code></div>
+
+                        <h3>Tabla de atributos de validación</h3>
+                        <table>
+                            <tr>
+                                <th>Atributo</th>
+                                <th>Uso</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                            <tr>
+                                <td>required</td>
+                                <td>Campo obligatorio</td>
+                                <td>required</td>
+                            </tr>
+                            <tr>
+                                <td>pattern</td>
+                                <td>Expresión regular</td>
+                                <td>pattern="[0-9]{3}"</td>
+                            </tr>
+                            <tr>
+                                <td>min/max</td>
+                                <td>Valores numéricos</td>
+                                <td>min="1" max="100"</td>
+                            </tr>
+                            <tr>
+                                <td>minlength/maxlength</td>
+                                <td>Longitud texto</td>
+                                <td>minlength="5"</td>
+                            </tr>
+                            <tr>
+                                <td>step</td>
+                                <td>Incremento numérico</td>
+                                <td>step="0.5"</td>
+                            </tr>
+                        </table>
+
+                        <div class="tip">
+                            <h4>💡 Mensajes personalizados</h4>
+                            <p>Usa el atributo <strong>title</strong> para personalizar los mensajes de error que ve el usuario.</p>
+                            <p>Ejemplo: &lt;input pattern="[0-9]{5}" title="Ingresa exactamente 5 dígitos"&gt;</p>
+                        </div>
+
+                        <button class="btn" onclick="markComplete('leccion4')">✓ Completar Lección</button>
+                    </div>
+                </div>
+
+                <!-- EJERCICIOS -->
+                <div id="ejercicios" class="tab-content">
+                    <div class="section">
+                        <h2>💪 Ejercicios Prácticos</h2>
+                        <p>Pon en práctica lo aprendido con estos ejercicios progresivos.</p>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 1: Formulario de Contacto Básico</h3>
+                            <p><strong>Objetivo:</strong> Crear un formulario de contacto con validaciones básicas.</p>
+                            <p><strong>Requisitos:</strong></p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Campo de nombre (text, requerido, mínimo 3 caracteres)</li>
+                                <li>Campo de email (email, requerido)</li>
+                                <li>Campo de teléfono (tel, 10 dígitos)</li>
+                                <li>Campo de mensaje (textarea, requerido)</li>
+                                <li>Botón de enviar</li>
+                            </ul>
+                            <div class="exercise-area">
+                                <textarea id="ejercicio1" placeholder="Escribe tu código HTML aquí..."></textarea>
+                                <button class="btn" onclick="checkExercise(1)">Verificar Ejercicio</button>
+                                <div id="result1" class="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 2: Formulario de Registro</h3>
+                            <p><strong>Objetivo:</strong> Crear un formulario de registro completo.</p>
+                            <p><strong>Requisitos:</strong></p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Nombre completo (text, requerido)</li>
+                                <li>Email (email, requerido)</li>
+                                <li>Contraseña (password, requerido, mínimo 8 caracteres)</li>
+                                <li>Fecha de nacimiento (date, requerido)</li>
+                                <li>Género (radio buttons: Masculino, Femenino, Otro)</li>
+                                <li>Intereses (checkbox: Deportes, Música, Tecnología, Arte)</li>
+                                <li>País (select con al menos 5 opciones)</li>
+                                <li>Checkbox de aceptar términos (requerido)</li>
+                                <li>Botón de registrarse</li>
+                            </ul>
+                            <div class="exercise-area">
+                                <textarea id="ejercicio2" placeholder="Escribe tu código HTML aquí..."></textarea>
+                                <button class="btn" onclick="checkExercise(2)">Verificar Ejercicio</button>
+                                <div id="result2" class="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise">
+                            <h3>Ejercicio 3: Formulario Avanzado con Validaciones</h3>
+                            <p><strong>Objetivo:</strong> Crear un formulario profesional con validaciones complejas.</p>
+                            <p><strong>Requisitos:</strong></p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Usar &lt;fieldset&gt; y &lt;legend&gt; para agrupar campos</li>
+                                <li>Información personal: nombre, email, teléfono (con pattern)</li>
+                                <li>Dirección: calle, ciudad (select con optgroup), código postal (pattern 5 dígitos)</li>
+                                <li>Preferencias: nivel de experiencia (radio), habilidades (checkbox múltiple)</li>
+                                <li>Comentarios adicionales (textarea, máximo 500 caracteres)</li>
+                                <li>Fecha de inicio (date, no anterior a hoy)</li>
+                                <li>Todos los campos obligatorios excepto comentarios</li>
+                            </ul>
+                            <div class="exercise-area">
+                                <textarea id="ejercicio3" placeholder="Escribe tu código HTML aquí..."></textarea>
+                                <button class="btn" onclick="checkExercise(3)">Verificar Ejercicio</button>
+                                <div id="result3" class="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="tip">
+                            <h4>💡 Consejos para los ejercicios</h4>
+                            <p>• Usa nombres descriptivos en los atributos <strong>id</strong> y <strong>name</strong></p>
+                            <p>• Siempre asocia cada &lt;label&gt; con su &lt;input&gt; usando el atributo <strong>for</strong></p>
+                            <p>• Agrega <strong>placeholder</strong> para mejorar la experiencia del usuario</p>
+                            <p>• Usa <strong>title</strong> en los patterns para mostrar mensajes de ayuda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUIZ -->
+                <div id="quiz" class="tab-content">
+                    <div class="section">
+                        <h2>📊 Quiz Final - Módulo 3</h2>
+                        <p>Evalúa tus conocimientos sobre formularios HTML.</p>
+
+                        <div class="quiz-container">
+                            <div class="quiz-question">
+                                <h4>1. ¿Qué tipo de input usarías para capturar una contraseña?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 1, 'a')">
+                                        A) &lt;input type="text"&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 1, 'b')">
+                                        B) &lt;input type="password"&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 1, 'c')">
+                                        C) &lt;input type="hidden"&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 1, 'd')">
+                                        D) &lt;input type="secure"&gt;
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h4>2. ¿Cuál es la diferencia principal entre checkbox y radio buttons?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 2, 'a')">
+                                        A) Los checkbox son más modernos
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 2, 'b')">
+                                        B) Los checkbox permiten selección múltiple, los radio solo una
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 2, 'c')">
+                                        C) No hay diferencia, son lo mismo
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 2, 'd')">
+                                        D) Los radio no necesitan atributo name
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h4>3. ¿Qué atributo hace que un campo sea obligatorio?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 3, 'a')">
+                                        A) mandatory
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 3, 'b')">
+                                        B) obligatory
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 3, 'c')">
+                                        C) required
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 3, 'd')">
+                                        D) necessary
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h4>4. ¿Para qué sirve el elemento &lt;textarea&gt;?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 4, 'a')">
+                                        A) Para crear tablas
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 4, 'b')">
+                                        B) Para texto multilínea
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 4, 'c')">
+                                        C) Para agrupar inputs
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 4, 'd')">
+                                        D) Para validar formularios
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h4>5. ¿Qué hace el atributo pattern?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 5, 'a')">
+                                        A) Cambia el diseño del input
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 5, 'b')">
+                                        B) Valida el formato usando expresiones regulares
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 5, 'c')">
+                                        C) Define el placeholder
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 5, 'd')">
+                                        D) Agrupa campos relacionados
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h4>6. ¿Qué elemento HTML se usa para agrupar opciones en un select?</h4>
+                                <div class="quiz-options">
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 6, 'a')">
+                                        A) &lt;group&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 6, 'b')">
+                                        B) &lt;selectgroup&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 6, 'c')">
+                                        C) &lt;optgroup&gt;
+                                    </div>
+                                    <div class="quiz-option" onclick="selectQuizOption(this, 6, 'd')">
+                                        D) &lt;fieldset&gt;
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-success" onclick="submitQuiz()">Enviar Respuestas</button>
+                            <div id="quizResult" class="alert"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎉 ¡Felicitaciones!</h3>
+                <p>Has completado el Módulo 3: Formularios HTML.</p>
+                <p style="margin-top: 10px;">Ahora dominas los fundamentos de Formularios interactivos en HTML.</p>
+                
+                <div class="nav-buttons">
+                    <a href='mod2.html' class="btn">🚁 Módulo 2: Listas y Enlaces </a>
+                    <a href='mod4.html' class="btn">Módulo 4: Contenido Multimedia 🛩️</a>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                    💡 Curso Interactivo de HTML, CSS y JS<br>
+                    Módulo 3 de 8 | Progreso: 37.5%
+                </p>
+            </div>
+        </div>
+        <script src="js/mod3.js"></script>
+    </body>
+</html>
